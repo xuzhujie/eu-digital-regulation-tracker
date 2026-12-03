@@ -1,0 +1,205 @@
+{
+  "authorities": [
+    {
+      "id": "ec",
+      "name": "欧盟委员会",
+      "country": "EU",
+      "countryCode": "EU",
+      "role": "Union enforcement / coordination",
+      "sourceIds": ["ai-act", "dsa"]
+    },
+    {
+      "id": "ai-office",
+      "name": "European AI Office",
+      "country": "EU",
+      "countryCode": "EU",
+      "role": "AI Act implementation and supervision",
+      "sourceIds": ["ai-act"]
+    }
+  ],
+  "entities": [
+    {
+      "id": "x",
+      "legalName": "X Internet Unlimited Company",
+      "brand": "X",
+      "aliases": ["Twitter", "X Corp."]
+    },
+    {
+      "id": "ai-act-prohibited-practices",
+      "legalName": "Providers of prohibited AI practices",
+      "brand": "Prohibited AI practices",
+      "aliases": ["nudification apps", "non-consensual intimate content"]
+    },
+    {
+      "id": "dsa-nudification-four-services",
+      "legalName": "Google Play · Apple App Store · Google Search · Meta",
+      "brand": "Four services",
+      "aliases": ["Google Play", "Apple App Store", "Google Search", "Meta"]
+    },
+    {
+      "id": "dsa-vlop-vlose-ad-repositories",
+      "legalName": "VLOPs and VLOSEs",
+      "brand": "Ad repositories",
+      "aliases": ["Article 39", "ad libraries"]
+    },
+    {
+      "id": "dsa-aliexpress-2024",
+      "legalName": "Alibaba.com Singapore E-Commerce Private Limited",
+      "brand": "AliExpress",
+      "aliases": ["AliExpress", "Alibaba"]
+    }
+  ],
+  "legalBases": [
+    {
+      "id": "dsa-art-25-40",
+      "label": "Digital Services Act",
+      "family": "DSA",
+      "provision": "Articles 25, 39, 40(12)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    },
+    {
+      "id": "dsa-art-34-35",
+      "label": "Digital Services Act",
+      "family": "DSA",
+      "provision": "Articles 34–35",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    },
+    {
+      "id": "dsa-rfi-2026-12-02",
+      "label": "Digital Services Act",
+      "family": "DSA",
+      "provision": "Information request; exact provision not specified in the cited notice",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+    },
+    {
+      "id": "dsa-art-39",
+      "label": "Digital Services Act Article 39",
+      "family": "DSA",
+      "provision": "Regulation (EU) 2022/2065, Article 39 (advertising repositories)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories"
+    },
+    {
+      "id": "ai-act-art-5",
+      "label": "AI Act Article 5",
+      "family": "AI Act",
+      "provision": "Regulation (EU) 2024/1689, Article 5 (prohibited practices)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    }
+  ],
+  "cases": [
+    {
+      "id": "dsa-x-fine",
+      "recordKind": "case",
+      "sourceIds": ["dsa"],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "x",
+      "title": "X：透明度、广告库与研究者访问",
+      "officialReference": null,
+      "rawRecordId": "ec-x-2023",
+      "rawPath": "pilot-data/base-records.json",
+      "status": "final",
+      "legalBasisIds": ["dsa-art-25-40"],
+      "decisionDate": "2025-12-05",
+      "publicationDate": "2025-12-05",
+      "verifiedAt": "2026-12-03",
+      "summary": "欧委会作出 DSA €120m 罚款决定；后续整改作为原案事件保留，不新增罚款。",
+      "product": "X",
+      "initialAmountIds": ["penalty-dsa-x"],
+      "eventIds": ["event-dsa-x-proceeding", "event-dsa-x-decision", "event-dsa-x-remedy"],
+      "evidenceIds": ["evidence-dsa-x-fine"],
+      "identityNote": "无公开案号，使用本公开 fixture 的稳定 rawRecordId；该记录只保留官方决定及其原案整改事件。"
+    }
+  ],
+  "procedures": [],
+  "decisions": [
+    {
+      "id": "decision-dsa-x",
+      "caseId": "dsa-x-fine",
+      "kind": "decision",
+      "date": "2025-12-05",
+      "label": "X €120m DSA decision",
+      "amountIds": ["penalty-dsa-x"],
+      "evidenceIds": ["evidence-dsa-x-fine"]
+    }
+  ],
+  "penalties": [
+    {
+      "id": "penalty-dsa-x",
+      "caseId": "dsa-x-fine",
+      "amount": {
+        "currency": "EUR",
+        "minorUnits": 12000000000,
+        "display": "€120m",
+        "stage": "initial",
+        "countable": true,
+        "allocationStatus": "exact",
+        "label": "Initial decision amount"
+      },
+      "decisionDate": "2025-12-05",
+      "currentStatus": "final",
+      "sourceIds": ["dsa"]
+    }
+  ],
+  "events": [
+    {
+      "id": "event-dsa-x-proceeding",
+      "caseId": "dsa-x-fine",
+      "date": "2023-12-18",
+      "label": "DSA formal proceeding",
+      "kind": "procedure",
+      "description": "The proceeding concerns X’s transparency, ad repository and researcher-access duties.",
+      "evidenceIds": ["evidence-dsa-x-fine"]
+    },
+    {
+      "id": "event-dsa-x-decision",
+      "caseId": "dsa-x-fine",
+      "date": "2025-12-05",
+      "label": "€120m fine decision",
+      "kind": "decision",
+      "description": "The Commission issued the DSA fine; it is counted once.",
+      "evidenceIds": ["evidence-dsa-x-fine"]
+    },
+    {
+      "id": "event-dsa-x-remedy",
+      "caseId": "dsa-x-fine",
+      "date": "2026-02-12",
+      "label": "Remediation follow-up",
+      "kind": "remedy",
+      "description": "The remediation remains on the original matter and creates no new fine.",
+      "evidenceIds": ["evidence-dsa-x-fine"]
+    }
+  ],
+  "remedies": [
+    {
+      "id": "remedy-dsa-x",
+      "caseId": "dsa-x-fine",
+      "label": "X remediation follow-up",
+      "status": "monitoring",
+      "date": "2026-02-12",
+      "evidenceIds": ["evidence-dsa-x-fine"]
+    }
+  ],
+  "recalls": [],
+  "evidence": [
+    {
+      "id": "evidence-dsa-x-fine",
+      "title": "Commission: X €120m under the DSA",
+      "publisher": "European Commission",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act",
+      "publishedDate": "2025-12-05",
+      "pageOrParagraph": "decision announcement",
+      "excerpt": "Official announcement of the X DSA fine; remediation remains linked to the same case.",
+      "verifiedAt": "2026-12-03",
+      "status": "verified"
+    }
+  ],
+  "conflicts": [],
+  "coverageGaps": []
+}

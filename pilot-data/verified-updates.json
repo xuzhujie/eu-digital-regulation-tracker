@@ -1,0 +1,350 @@
+{
+  "checkedAt": "2026-12-03",
+  "officialSources": {
+    "aiNudification": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+    "dsaAdRepositoriesConsultation": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories",
+    "dsaAdRepositoriesUpdate": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-on-advertising-repositories-under-digital-services-act"
+  },
+  "aiAct": [
+    {
+      "id": "ai-act-article-5-nudification-2026",
+      "recordKind": "timeline",
+      "sourceIds": ["ai-act"],
+      "authorityId": "ai-office",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "ai-act-prohibited-practices",
+      "title": {
+        "zh": "AI Act 第 5 条：禁止“nudification”应用开始适用",
+        "en": "AI Act Article 5: ban on “nudification” apps starts to apply"
+      },
+      "status": "published",
+      "legalBasisIds": ["ai-act-art-5"],
+      "rawRecordId": "ec-ai-article-5-nudification-2026-12-02",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-03",
+      "summary": {
+        "zh": "欧委会公告称，生成未经同意的露骨或私密内容及儿童性虐待材料的 AI 系统自 2026-12-02 起适用禁止；公告不是企业违法认定、整改或罚款决定。",
+        "en": "The Commission says the ban applies from 2 December 2026 to AI systems generating non-consensual explicit or intimate content and child sexual abuse material; the notice is not a company infringement finding, remedy or fine."
+      },
+      "events": [
+        {
+          "id": "ai-act-article-5-nudification-2026-apply",
+          "date": "2026-12-02",
+          "kind": "review",
+          "label": {
+            "zh": "第 5 条禁止开始适用",
+            "en": "Article 5 prohibition starts to apply"
+          },
+          "description": {
+            "zh": "官方公告说明相关 AI 系统不得在欧盟投放市场、投入使用或使用。",
+            "en": "The official notice says the relevant AI systems cannot be placed on the EU market, put into service or used in the EU."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ai-act-article-5-nudification-2026-evidence",
+          "title": {
+            "zh": "欧委会：欧盟对 AI“nudification”应用的禁令开始适用",
+            "en": "Commission: EU ban on AI “nudification” apps starts to apply"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+          "publishedDate": "2026-12-02",
+          "pageOrParagraph": "press release, lines 6–15",
+          "excerpt": {
+            "zh": "公告说明禁止开始适用，并称成员国主管机关与 AI Office 将负责执行。",
+            "en": "The notice states that the ban starts to apply and that Member State authorities and the AI Office will enforce it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-act-article-5-guidance-feedback-2026",
+      "recordKind": "timeline",
+      "sourceIds": ["ai-act"],
+      "authorityId": "ai-office",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "ai-act-prohibited-practices",
+      "title": {
+        "zh": "AI Act 禁止性实践指南：利益相关方征询",
+        "en": "AI Act prohibited-practices guidance: stakeholder feedback"
+      },
+      "status": "under_review",
+      "legalBasisIds": ["ai-act-art-5"],
+      "rawRecordId": "ec-ai-article-5-guidance-feedback-2026-12-02",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-03",
+      "summary": {
+        "zh": "欧委会同时发布相关指南草案，征求利益相关方意见至 2027-01-08；这是实施支持和咨询节点，不是个案处罚。",
+        "en": "The Commission also published draft guidance for stakeholder feedback until 8 January 2027; this is an implementation and consultation milestone, not an enforcement penalty."
+      },
+      "events": [
+        {
+          "id": "ai-act-article-5-guidance-feedback-2026-published",
+          "date": "2026-12-02",
+          "kind": "review",
+          "label": {
+            "zh": "指南草案发布并开放反馈",
+            "en": "Draft guidance published for feedback"
+          },
+          "description": {
+            "zh": "指南用于解释禁止性实践的适用，并补充既有指南。",
+            "en": "The draft guidance explains how the prohibitions apply and complements existing guidance."
+          }
+        },
+        {
+          "id": "ai-act-article-5-guidance-feedback-2026-deadline",
+          "date": "2027-01-08",
+          "kind": "review",
+          "label": {
+            "zh": "利益相关方反馈截止",
+            "en": "Stakeholder feedback closes"
+          },
+          "description": {
+            "zh": "官方公告列明反馈截止日为 2027-01-08。",
+            "en": "The official notice gives 8 January 2027 as the feedback deadline."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ai-act-article-5-guidance-feedback-2026-evidence",
+          "title": {
+            "zh": "欧委会：AI“nudification”应用禁令开始适用",
+            "en": "Commission: AI “nudification” ban starts to apply"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+          "publishedDate": "2026-12-02",
+          "pageOrParagraph": "press release, lines 18–19",
+          "excerpt": {
+            "zh": "公告称相关指南草案开放反馈至 2027-01-08。",
+            "en": "The notice says the draft guidelines are open for feedback until 8 January 2027."
+          }
+        }
+      ]
+    }
+  ],
+  "dsa": [
+    {
+      "id": "dsa-nudification-rfi-2026-12-02",
+      "recordKind": "procedure",
+      "sourceIds": ["dsa"],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "dsa-nudification-four-services",
+      "title": {
+        "zh": "四个平台：AI“nudification”应用信息请求",
+        "en": "Four services: DSA information request on AI “nudification” apps"
+      },
+      "status": "under_review",
+      "legalBasisIds": ["dsa-rfi-2026-12-02"],
+      "officialReference": null,
+      "rawRecordId": "ec-dsa-nudification-rfi-2026-12-02",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-03",
+      "summary": {
+        "zh": "欧委会向 Google Play、Apple App Store、Google Search 和 Meta 发出信息请求；该公告不构成正式违法认定、案件罚款或四个独立案件。",
+        "en": "The Commission sent requests for information to Google Play, Apple App Store, Google Search and Meta; the notice is not a formal infringement finding, fine or four separate cases."
+      },
+      "events": [
+        {
+          "id": "dsa-nudification-rfi-2026-12-02-event",
+          "date": "2026-12-02",
+          "kind": "procedure",
+          "label": {
+            "zh": "向四个平台发出信息请求",
+            "en": "Information requests sent to four services"
+          },
+          "description": {
+            "zh": "官方公告列明 Google Play、Apple App Store、Google Search 和 Meta；只进入程序事件，不计案件或罚款。",
+            "en": "The official notice names Google Play, Apple App Store, Google Search and Meta; this is a procedure event only and counts as neither a case nor a fine."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dsa-nudification-rfi-2026-12-02-evidence",
+          "title": {
+            "zh": "欧委会：AI“nudification”应用禁令开始适用",
+            "en": "Commission: EU ban on AI “nudification” apps starts to apply"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+          "publishedDate": "2026-12-02",
+          "pageOrParagraph": "press release, lines 13–15",
+          "excerpt": {
+            "zh": "公告说明欧委会依据 DSA 向四个平台发出信息请求。",
+            "en": "The notice says the Commission acted under the DSA and sent information requests to four services."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dsa-article-39-ad-repositories-2026",
+      "recordKind": "timeline",
+      "sourceIds": ["dsa"],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "dsa-vlop-vlose-ad-repositories",
+      "title": {
+        "zh": "DSA 第 39 条广告库征询：截止日更新",
+        "en": "DSA Article 39 ad repositories: deadline update"
+      },
+      "status": "under_review",
+      "legalBasisIds": ["dsa-art-39"],
+      "officialReference": null,
+      "rawRecordId": "ec-dsa-article-39-ad-repositories-2026",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-03",
+      "summary": {
+        "zh": "广告库征询原定 2026-12-02 截止，欧委会更新为 2026-12-09；当前状态以英文官源的 12 月 9 日为准，不回退到旧语言页。",
+        "en": "The ad-repositories call originally closed on 2 December 2026 and was updated to 9 December 2026; the English official source is current and must not regress to the older-language page."
+      },
+      "events": [
+        {
+          "id": "dsa-article-39-ad-repositories-2026-open",
+          "date": "2026-11-04",
+          "kind": "review",
+          "label": {
+            "zh": "广告库技术指南征询开启",
+            "en": "Call for evidence on ad-repository guidance opened"
+          },
+          "description": {
+            "zh": "欧委会围绕 VLOP/VLOSE 广告库技术指南征求意见。",
+            "en": "The Commission opened evidence gathering for technical guidance on VLOP/VLOSE ad repositories."
+          }
+        },
+        {
+          "id": "dsa-article-39-ad-repositories-2026-old-deadline",
+          "date": "2026-12-02",
+          "kind": "review",
+          "label": {
+            "zh": "原定截止日",
+            "en": "Original closing date"
+          },
+          "description": {
+            "zh": "旧页面曾列 2026-12-02；该日期保留为历史事件，不作为当前截止日。",
+            "en": "Older page language listed 2 December 2026; it is retained as a historical event, not the current closing date."
+          }
+        },
+        {
+          "id": "dsa-article-39-ad-repositories-2026-current-deadline",
+          "date": "2026-12-09",
+          "kind": "review",
+          "label": {
+            "zh": "更新后的截止日",
+            "en": "Updated closing date"
+          },
+          "description": {
+            "zh": "最新英文官源列明 2026-12-09 为当前截止日。",
+            "en": "The latest English official source lists 9 December 2026 as the current closing date."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dsa-article-39-ad-repositories-2026-evidence-consultation",
+          "title": {
+            "zh": "欧委会：广告库征询",
+            "en": "Commission: call for evidence on advertising repositories"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories",
+          "publishedDate": "2026-11-04",
+          "pageOrParagraph": "consultation metadata, opening/closing dates",
+          "excerpt": {
+            "zh": "当前英文页面列明开放日 2026-11-04、截止日 2026-12-09，并将广告库关联 DSA 第 39 条。",
+            "en": "The current English page lists 4 November opening and 9 December closing dates and links ad repositories to DSA Article 39."
+          }
+        },
+        {
+          "id": "dsa-article-39-ad-repositories-2026-evidence-update",
+          "title": {
+            "zh": "欧委会：广告库征询截止日延长",
+            "en": "Commission: ad-repositories call deadline extended"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-on-advertising-repositories-under-digital-services-act",
+          "publishedDate": "2026-11-04",
+          "pageOrParagraph": "press release update",
+          "excerpt": {
+            "zh": "欧委会说明截止日由 12 月 2 日延长至 12 月 9 日。",
+            "en": "The Commission says the deadline was extended from 2 December to 9 December 2026."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dsa-aliexpress-2026",
+      "recordKind": "case",
+      "sourceIds": ["dsa"],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "dsa-aliexpress-2024",
+      "title": {
+        "zh": "AliExpress：非法商品系统性风险",
+        "en": "AliExpress: systemic risks from illegal products"
+      },
+      "status": "final",
+      "legalBasisIds": ["dsa-art-34-35"],
+      "officialReference": null,
+      "rawRecordId": "ec-aliexpress-2024",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-03",
+      "decisionDate": "2026-07-20",
+      "publicationDate": "2026-07-20",
+      "summary": {
+        "zh": "欧委会就 AliExpress 对非法商品系统性风险的评估和缓解不足作出 DSA 决定；该案在基线中缺失，本次官方输入只新增一个案件及一笔罚款。",
+        "en": "The Commission found that AliExpress had shortcomings in assessing and mitigating systemic risks from illegal products; the controlled baseline omits this matter, so this official input adds one case and one fine only."
+      },
+      "amount": {
+        "currency": "EUR",
+        "minorUnits": 55000000000,
+        "display": "€550m",
+        "stage": "initial",
+        "countable": true,
+        "allocationStatus": "exact",
+        "label": "Initial DSA decision amount"
+      },
+      "events": [
+        {
+          "id": "dsa-aliexpress-2026-decision",
+          "date": "2026-07-20",
+          "kind": "decision",
+          "label": {
+            "zh": "€550m DSA 决定",
+            "en": "€550m DSA decision"
+          },
+          "description": {
+            "zh": "官方决定金额只计一次；后续履行沿用同一案件链。",
+            "en": "The official decision amount is counted once; subsequent compliance remains on the same case chain."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dsa-aliexpress-2026-evidence",
+          "title": {
+            "zh": "欧委会：对 AliExpress 处以 €550m DSA 罚款",
+            "en": "Commission fines AliExpress €550 million under the DSA"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act",
+          "publishedDate": "2026-07-20",
+          "pageOrParagraph": "decision announcement",
+          "excerpt": {
+            "zh": "官方公告记载决定主体、决定日期和 €550m 罚款金额。",
+            "en": "The official announcement records the decision subject, decision date and €550 million fine."
+          }
+        }
+      ]
+    }
+  ]
+}
