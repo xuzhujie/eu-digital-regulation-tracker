@@ -319,7 +319,9 @@ const report = {
     aliExpressRetained: built.snapshot.cases.filter((item) => item.rawRecordId === 'ec-aliexpress-2024').length === 1,
     dmaSearchReference: built.snapshot.cases.some((item) => item.officialReference === 'DMA.100193' && item.rawRecordId === 'DMA.100193'),
     dmaPlayReference: built.snapshot.cases.some((item) => item.officialReference === 'DMA.100075' && item.rawRecordId === 'DMA.100075'),
-    dmaSpecificationSeparate: built.snapshot.cases.some((item) => item.officialReference === 'DMA.100209') && !built.snapshot.penalties.some((item) => item.caseId === 'dma-alphabet-specification-2026'),
+    dmaSpecificationSeparate: built.snapshot.procedures.some((item) => item.officialReference === 'DMA.100209') &&
+      !built.snapshot.cases.some((item) => item.officialReference === 'DMA.100209') &&
+      !built.snapshot.penalties.some((item) => item.caseId === 'dma-alphabet-specification-2026'),
     dmaFinesTotalOnce: built.snapshot.penalties.filter((item) => ['dma-alphabet-search-2026', 'dma-alphabet-play-2026'].includes(item.caseId)).reduce((total, item) => total + (item.amount.minorUnits || 0), 0) === 89000000000,
     noGdprOrReferenceData: !Object.keys(built.snapshot).some((key) => /gdpr|reference/i.test(key)),
   },

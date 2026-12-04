@@ -511,7 +511,7 @@
     },
     {
       "id": "dma-alphabet-specification-2026",
-      "recordKind": "case",
+      "recordKind": "procedure",
       "sourceIds": ["dma"],
       "authorityId": "ec",
       "country": "EU",

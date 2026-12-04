@@ -69,6 +69,7 @@ assert.equal(dsaExport.metrics.finesDecided, buildMetrics(dsaAliExpress, snapsho
 assert.equal(snapshot.evidence.some((item) => item.url.includes('/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act')), true)
 
 assert.equal(snapshot.sources.some((source) => source.id === 'dma'), true, 'DMA source must be connected')
+assert.equal(snapshot.sources.find((source) => source.id === 'dma')?.caseCount, 2, 'DMA source case count must exclude the regulatory decision')
 assert.equal(snapshot.entities.filter((item) => item.brand === 'Alphabet').length, 1, 'Alphabet must be one entity')
 const dmaAlphabet = filterSnapshot(snapshot, {
   language: 'en',
@@ -96,17 +97,20 @@ const dmaExport = JSON.parse(exportFiltered(snapshot, {
   view: 'cases',
   caseId: '',
 }))
-assert.equal(dmaAlphabet.cases.length, 3, 'Alphabet DMA filter must keep both fines and the separate specification decision')
+assert.equal(dmaAlphabet.cases.length, 2, 'Alphabet DMA case KPI must count only the two enforcement cases')
+assert.equal(dmaAlphabet.procedures.length, 1, 'Alphabet DMA filter must keep the separate specification decision as a regulatory update')
 assert.equal(dmaAlphabet.penalties.length, 2, 'the specification decision must not create a penalty')
 assert.equal(dmaAlphabet.events.filter((item) => item.kind === 'remedy').length, 2, 'implementation nodes must remain events, not extra fines')
 assert.equal(dmaAlphabet.cases.some((item) => item.officialReference === 'DMA.100193'), true, 'Search must keep its own official reference')
 assert.equal(dmaAlphabet.cases.some((item) => item.officialReference === 'DMA.100075'), true, 'Play must keep its own official reference')
-assert.equal(dmaAlphabet.cases.some((item) => item.officialReference === 'DMA.100209'), true, 'the specification decision must remain independent')
+assert.equal(dmaAlphabet.cases.some((item) => item.officialReference === 'DMA.100209'), false, 'the specification decision must not enter the enforcement-case KPI')
+assert.equal(dmaAlphabet.procedures.some((item) => item.officialReference === 'DMA.100209'), true, 'the specification decision must remain an exported regulatory update')
 assert.equal(dmaAlphabet.penalties.find((item) => item.caseId === 'dma-alphabet-search-2026')?.amount.minorUnits, 46000000000)
 assert.equal(dmaAlphabet.penalties.find((item) => item.caseId === 'dma-alphabet-play-2026')?.amount.minorUnits, 43000000000)
 assert.equal(dmaAlphabet.penalties.some((item) => item.caseId === 'dma-alphabet-specification-2026'), false)
 assert.equal(buildMetrics(dmaAlphabet, snapshot).finesDecided, 89000000000, 'Alphabet DMA fines must total €890m once')
-assert.equal(dmaExport.cases.length, 3, 'DMA export must match dashboard cases')
+assert.equal(dmaExport.cases.length, 2, 'DMA export must match the enforcement-case list')
+assert.equal(dmaExport.procedures.length, 1, 'DMA export must retain the regulatory decision')
 assert.equal(dmaExport.penalties.length, 2, 'DMA export must match dashboard penalties')
 assert.equal(dmaExport.metrics.finesDecided, buildMetrics(dmaAlphabet, snapshot).finesDecided, 'DMA export fine metric must match dashboard')
 for (const url of [
@@ -157,9 +161,11 @@ console.log(JSON.stringify({
   },
   dmaAlphabet: {
     cases: dmaAlphabet.cases.length,
+    procedures: dmaAlphabet.procedures.length,
     penalties: dmaAlphabet.penalties.length,
     finesDecided: buildMetrics(dmaAlphabet, snapshot).finesDecided,
     exportCases: dmaExport.cases.length,
+    exportProcedures: dmaExport.procedures.length,
   },
   aiActEvents: aiEvents.length,
   excludedLayers: 'pass',

@@ -78,6 +78,9 @@ copying the upstream source tree. It records three independent official
 decisions for Alphabet: DMA.100193 / Google Search (€460m), DMA.100075 / Google
 Play (€430m), and DMA.100209 / Google Search Article 6(11) specification
 measures (no fine). The two implementation milestones stay on their original
-case chains and do not add penalties. The branch pins the upstream repository
-head at `f848343e942efd0f48960ee45a4c1900049b7d2d` and keeps the three official
-URLs in `pilot-data/verified-updates.json`.
+case chains and do not add penalties. The UI counts the two non-compliance
+decisions as enforcement cases and keeps DMA.100209 as one regulatory
+update/procedure: all three official records remain in the snapshot and
+filtered export, while the public Cases KPI stays at two. The branch pins the
+upstream repository head at `f848343e942efd0f48960ee45a4c1900049b7d2d` and
+keeps the three official URLs in `pilot-data/verified-updates.json`.
