@@ -160,7 +160,8 @@ export interface ProcedureRecord {
 
 export interface Decision {
   id: string
-  caseId: string
+  caseId?: string
+  procedureId?: string
   kind: 'decision' | 'appeal' | 'court' | 'remedy'
   date: string
   label: string

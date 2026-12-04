@@ -6,7 +6,7 @@
       "country": "EU",
       "countryCode": "EU",
       "role": "Union enforcement / coordination",
-      "sourceIds": ["ai-act", "dsa"]
+      "sourceIds": ["ai-act", "dsa", "dma"]
     },
     {
       "id": "ai-office",
@@ -47,6 +47,12 @@
       "legalName": "Alibaba.com Singapore E-Commerce Private Limited",
       "brand": "AliExpress",
       "aliases": ["AliExpress", "Alibaba"]
+    },
+    {
+      "id": "alphabet",
+      "legalName": "Alphabet Inc.",
+      "brand": "Alphabet",
+      "aliases": ["Google", "Google Search", "Google Play"]
     }
   ],
   "legalBases": [
@@ -89,6 +95,30 @@
       "provision": "Regulation (EU) 2024/1689, Article 5 (prohibited practices)",
       "jurisdiction": "EU",
       "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    },
+    {
+      "id": "dma-art-6-5",
+      "label": "Digital Markets Act Article 6(5)",
+      "family": "DMA",
+      "provision": "Regulation (EU) 2022/1925, Article 6(5) (online search engine self-preferencing)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/1925/oj"
+    },
+    {
+      "id": "dma-art-5-4",
+      "label": "Digital Markets Act Article 5(4)",
+      "family": "DMA",
+      "provision": "Regulation (EU) 2022/1925, Article 5(4) (steering)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/1925/oj"
+    },
+    {
+      "id": "dma-art-6-11",
+      "label": "Digital Markets Act Article 6(11)",
+      "family": "DMA",
+      "provision": "Regulation (EU) 2022/1925, Article 6(11) (online search data access)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/1925/oj"
     }
   ],
   "cases": [

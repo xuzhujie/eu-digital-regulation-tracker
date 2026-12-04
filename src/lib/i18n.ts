@@ -127,7 +127,7 @@ export const UI = {
   'coverage.countries': { zh: '国家', en: 'Countries' },
   'coverage.startYear': { zh: '起始年份', en: 'Start year' },
   'coverage.openConflicts': { zh: '开放冲突', en: 'Open conflicts' },
-  'coverage.definition': { zh: '衡量本隔离试点 2 个数据入口的可用性、时效与核验状态；不等于欧盟执法案件覆盖率。', en: 'Measures availability, freshness and verification status of the 2 pilot feeds; it is not the share of all EU enforcement cases.' },
+  'coverage.definition': { zh: '衡量本隔离试点 3 个数据入口的可用性、时效与核验状态；不等于欧盟执法案件覆盖率。', en: 'Measures availability, freshness and verification status of the 3 pilot feeds; it is not the share of all EU enforcement cases.' },
   'coverage.connectedDetail': { zh: '快照可读且已通过校验', en: 'Snapshot readable and validated' },
   'coverage.staleDetail': { zh: '同步失败，保留上次成功快照', en: 'Sync failed; last good snapshot retained' },
   'coverage.limitedDetail': { zh: '有监管入口，但案件公开覆盖有限', en: 'Regulatory entry exists; public case coverage is limited' },
