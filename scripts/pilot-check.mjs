@@ -68,6 +68,53 @@ assert.equal(dsaExport.penalties.length, 1, 'download must contain the fine once
 assert.equal(dsaExport.metrics.finesDecided, buildMetrics(dsaAliExpress, snapshot).finesDecided, 'download fine metric must match dashboard filter')
 assert.equal(snapshot.evidence.some((item) => item.url.includes('/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act')), true)
 
+assert.equal(snapshot.sources.some((source) => source.id === 'dma'), true, 'DMA source must be connected')
+assert.equal(snapshot.entities.filter((item) => item.brand === 'Alphabet').length, 1, 'Alphabet must be one entity')
+const dmaAlphabet = filterSnapshot(snapshot, {
+  language: 'en',
+  source: 'dma',
+  regulation: 'DMA',
+  authority: 'all',
+  country: 'all',
+  subject: 'all',
+  status: 'all',
+  year: 'all',
+  query: 'Alphabet',
+  view: 'cases',
+  caseId: '',
+})
+const dmaExport = JSON.parse(exportFiltered(snapshot, {
+  language: 'en',
+  source: 'dma',
+  regulation: 'DMA',
+  authority: 'all',
+  country: 'all',
+  subject: 'all',
+  status: 'all',
+  year: 'all',
+  query: 'Alphabet',
+  view: 'cases',
+  caseId: '',
+}))
+assert.equal(dmaAlphabet.cases.length, 3, 'Alphabet DMA filter must keep both fines and the separate specification decision')
+assert.equal(dmaAlphabet.penalties.length, 2, 'the specification decision must not create a penalty')
+assert.equal(dmaAlphabet.events.filter((item) => item.kind === 'remedy').length, 2, 'implementation nodes must remain events, not extra fines')
+assert.equal(dmaAlphabet.cases.some((item) => item.officialReference === 'DMA.100193'), true, 'Search must keep its own official reference')
+assert.equal(dmaAlphabet.cases.some((item) => item.officialReference === 'DMA.100075'), true, 'Play must keep its own official reference')
+assert.equal(dmaAlphabet.cases.some((item) => item.officialReference === 'DMA.100209'), true, 'the specification decision must remain independent')
+assert.equal(dmaAlphabet.penalties.find((item) => item.caseId === 'dma-alphabet-search-2026')?.amount.minorUnits, 46000000000)
+assert.equal(dmaAlphabet.penalties.find((item) => item.caseId === 'dma-alphabet-play-2026')?.amount.minorUnits, 43000000000)
+assert.equal(dmaAlphabet.penalties.some((item) => item.caseId === 'dma-alphabet-specification-2026'), false)
+assert.equal(buildMetrics(dmaAlphabet, snapshot).finesDecided, 89000000000, 'Alphabet DMA fines must total €890m once')
+assert.equal(dmaExport.cases.length, 3, 'DMA export must match dashboard cases')
+assert.equal(dmaExport.penalties.length, 2, 'DMA export must match dashboard penalties')
+assert.equal(dmaExport.metrics.finesDecided, buildMetrics(dmaAlphabet, snapshot).finesDecided, 'DMA export fine metric must match dashboard')
+for (const url of [
+  'https://eur-lex.europa.eu/eli/C/2026/4985/oj/eng',
+  'https://op.europa.eu/en/publication-detail/-/publication/fca3966d-ce79-11f1-9458-01aa75ed71a1/language-en',
+  'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026DMA100209',
+]) assert.equal(snapshot.evidence.some((item) => item.url === url), true, `DMA official evidence missing: ${url}`)
+
 const aiEvents = filterSnapshot(snapshot, {
   language: 'en',
   source: 'ai-act',
@@ -107,6 +154,12 @@ console.log(JSON.stringify({
     rerunAdded: report.diff.added,
     rerunModified: report.diff.modified,
     rerunRemoved: report.diff.removed,
+  },
+  dmaAlphabet: {
+    cases: dmaAlphabet.cases.length,
+    penalties: dmaAlphabet.penalties.length,
+    finesDecided: buildMetrics(dmaAlphabet, snapshot).finesDecided,
+    exportCases: dmaExport.cases.length,
   },
   aiActEvents: aiEvents.length,
   excludedLayers: 'pass',

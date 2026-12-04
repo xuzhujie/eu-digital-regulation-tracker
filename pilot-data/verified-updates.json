@@ -3,7 +3,10 @@
   "officialSources": {
     "aiNudification": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
     "dsaAdRepositoriesConsultation": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories",
-    "dsaAdRepositoriesUpdate": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-on-advertising-repositories-under-digital-services-act"
+    "dsaAdRepositoriesUpdate": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-on-advertising-repositories-under-digital-services-act",
+    "dmaSearch": "https://eur-lex.europa.eu/eli/C/2026/4985/oj/eng",
+    "dmaPlay": "https://op.europa.eu/en/publication-detail/-/publication/fca3966d-ce79-11f1-9458-01aa75ed71a1/language-en",
+    "dmaSpecification": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026DMA100209"
   },
   "aiAct": [
     {
@@ -342,6 +345,223 @@
           "excerpt": {
             "zh": "官方公告记载决定主体、决定日期和 €550m 罚款金额。",
             "en": "The official announcement records the decision subject, decision date and €550 million fine."
+          }
+        }
+      ]
+    }
+  ],
+  "dma": [
+    {
+      "id": "dma-alphabet-search-2026",
+      "recordKind": "case",
+      "sourceIds": ["dma"],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "alphabet",
+      "title": {
+        "zh": "Google Search：自我优待不合规决定",
+        "en": "Google Search: self-preferencing non-compliance decision"
+      },
+      "status": "final",
+      "legalBasisIds": ["dma-art-6-5"],
+      "officialReference": "DMA.100193",
+      "rawRecordId": "DMA.100193",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-04",
+      "decisionDate": "2026-07-23",
+      "publicationDate": "2026-09-25",
+      "summary": {
+        "zh": "欧委会认定 Alphabet 的 Google Search 未遵守 DMA 第 6(5) 条，作出 DMA.100193 决定并处以 €460m 罚款；实施命令保留在同一案件链，不新增罚款。",
+        "en": "The Commission found that Alphabet's Google Search did not comply with DMA Article 6(5), issued decision DMA.100193 and imposed a €460m fine; the implementation order remains on the same case chain and adds no fine."
+      },
+      "amount": {
+        "currency": "EUR",
+        "minorUnits": 46000000000,
+        "display": "€460m",
+        "stage": "initial",
+        "countable": true,
+        "allocationStatus": "exact",
+        "label": "Initial DMA.100193 decision amount"
+      },
+      "events": [
+        {
+          "id": "dma-alphabet-search-2026-decision",
+          "date": "2026-07-23",
+          "kind": "decision",
+          "label": {
+            "zh": "DMA.100193：Google Search €460m 决定",
+            "en": "DMA.100193: Google Search €460m decision"
+          },
+          "description": {
+            "zh": "官方决定针对 Google Search 第 6(5) 条不合规并计入 €460m 罚款。",
+            "en": "The official decision concerns Google Search non-compliance with Article 6(5) and counts one €460m fine."
+          }
+        },
+        {
+          "id": "dma-alphabet-search-2026-implementation",
+          "date": "2026-07-23",
+          "kind": "remedy",
+          "label": {
+            "zh": "Google Search：实施命令",
+            "en": "Google Search: implementation order"
+          },
+          "description": {
+            "zh": "决定要求在通知后 60 个日历日内终止不合规；这是原案整改节点，不产生第二笔罚款。",
+            "en": "The decision requires the infringement to end within 60 calendar days of notification; this is a remedy milestone on the same case and creates no second fine."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dma-alphabet-search-2026-evidence",
+          "title": {
+            "zh": "欧盟官方公报：DMA.100193 Google Search 决定",
+            "en": "Official Journal: DMA.100193 Google Search decision"
+          },
+          "publisher": "Official Journal of the European Union",
+          "url": "https://eur-lex.europa.eu/eli/C/2026/4985/oj/eng",
+          "publishedDate": "2026-09-25",
+          "pageOrParagraph": "OJ C/2026/4985, paragraphs 1 and 15–17",
+          "excerpt": {
+            "zh": "公报摘要记载 DMA.100193、Google Search 第 6(5) 条不合规及 €460m 罚款。",
+            "en": "The OJ summary identifies DMA.100193, Google Search non-compliance with Article 6(5), and the €460m fine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dma-alphabet-play-2026",
+      "recordKind": "case",
+      "sourceIds": ["dma"],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "alphabet",
+      "title": {
+        "zh": "Google Play：反引导不合规决定",
+        "en": "Google Play: anti-steering non-compliance decision"
+      },
+      "status": "final",
+      "legalBasisIds": ["dma-art-5-4"],
+      "officialReference": "DMA.100075",
+      "rawRecordId": "DMA.100075",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-04",
+      "decisionDate": "2026-07-23",
+      "publicationDate": "2026-10-23",
+      "summary": {
+        "zh": "欧委会认定 Alphabet 的 Google Play 未遵守 DMA 第 5(4) 条，作出 DMA.100075 决定并处以 €430m 罚款；实施命令保留在同一案件链，不新增罚款。",
+        "en": "The Commission found that Alphabet's Google Play did not comply with DMA Article 5(4), issued decision DMA.100075 and imposed a €430m fine; the implementation order remains on the same case chain and adds no fine."
+      },
+      "amount": {
+        "currency": "EUR",
+        "minorUnits": 43000000000,
+        "display": "€430m",
+        "stage": "initial",
+        "countable": true,
+        "allocationStatus": "exact",
+        "label": "Initial DMA.100075 decision amount"
+      },
+      "events": [
+        {
+          "id": "dma-alphabet-play-2026-decision",
+          "date": "2026-07-23",
+          "kind": "decision",
+          "label": {
+            "zh": "DMA.100075：Google Play €430m 决定",
+            "en": "DMA.100075: Google Play €430m decision"
+          },
+          "description": {
+            "zh": "官方决定针对 Google Play 第 5(4) 条不合规并计入 €430m 罚款；与 Search 决定分开记录。",
+            "en": "The official decision concerns Google Play non-compliance with Article 5(4) and counts one €430m fine; it is recorded separately from the Search decision."
+          }
+        },
+        {
+          "id": "dma-alphabet-play-2026-implementation",
+          "date": "2026-07-23",
+          "kind": "remedy",
+          "label": {
+            "zh": "Google Play：实施命令",
+            "en": "Google Play: implementation order"
+          },
+          "description": {
+            "zh": "决定要求在通知后 60 个日历日内终止不合规；这是原案整改节点，不产生第二笔罚款。",
+            "en": "The decision requires the infringement to end within 60 calendar days of notification; this is a remedy milestone on the same case and creates no second fine."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dma-alphabet-play-2026-evidence",
+          "title": {
+            "zh": "欧盟出版物：DMA.100075 Google Play 决定",
+            "en": "EU Publications: DMA.100075 Google Play decision"
+          },
+          "publisher": "Publications Office of the European Union",
+          "url": "https://op.europa.eu/en/publication-detail/-/publication/fca3966d-ce79-11f1-9458-01aa75ed71a1/language-en",
+          "publishedDate": "2026-10-23",
+          "pageOrParagraph": "decision summary, section 5 and conclusion",
+          "excerpt": {
+            "zh": "官方决定摘要记载 DMA.100075、Google Play 第 5(4) 条不合规及 €430m 罚款。",
+            "en": "The official decision summary identifies DMA.100075, Google Play non-compliance with Article 5(4), and the €430m fine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dma-alphabet-specification-2026",
+      "recordKind": "case",
+      "sourceIds": ["dma"],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "alphabet",
+      "title": {
+        "zh": "Google Search：第 6(11) 条规格决定",
+        "en": "Google Search: Article 6(11) specification decision"
+      },
+      "status": "final",
+      "legalBasisIds": ["dma-art-6-11"],
+      "officialReference": "DMA.100209",
+      "rawRecordId": "DMA.100209",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-04",
+      "decisionDate": "2026-07-16",
+      "publicationDate": "2026-08-14",
+      "summary": {
+        "zh": "欧委会依据 DMA 第 8(2) 条作出 DMA.100209 规格决定，规定 Alphabet 为 Google Search 提供符合第 6(11) 条的搜索数据访问措施；该决定独立于 DMA.100193，不是 €460m 罚款。",
+        "en": "The Commission adopted DMA.100209 under Article 8(2), specifying measures for Alphabet to provide Google Search data access under Article 6(11); it is independent of DMA.100193 and is not the €460m fine."
+      },
+      "events": [
+        {
+          "id": "dma-alphabet-specification-2026-decision",
+          "date": "2026-07-16",
+          "kind": "decision",
+          "label": {
+            "zh": "DMA.100209：第 6(11) 条规格措施",
+            "en": "DMA.100209: Article 6(11) specification measures"
+          },
+          "description": {
+            "zh": "规格决定规定 Google Search 向符合条件的第三方在线搜索引擎提供相关数据访问；不计入罚款。",
+            "en": "The specification decision sets measures for Google Search to provide eligible third-party online search engines with relevant data access; it adds no fine."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dma-alphabet-specification-2026-evidence",
+          "title": {
+            "zh": "欧盟官方公报：DMA.100209 Google Search 规格决定",
+            "en": "Official Journal: DMA.100209 Google Search specification decision"
+          },
+          "publisher": "Official Journal of the European Union",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026DMA100209",
+          "publishedDate": "2026-08-14",
+          "pageOrParagraph": "summary of Commission Decision of 16 July 2026",
+          "excerpt": {
+            "zh": "官方摘要记载 DMA.100209 依据第 8(2) 条和第 6(11) 条规定 Google Search 数据访问措施；未记载该决定罚款。",
+            "en": "The official summary records DMA.100209 measures under Articles 8(2) and 6(11) for Google Search data access; it does not record a fine for this decision."
           }
         }
       ]

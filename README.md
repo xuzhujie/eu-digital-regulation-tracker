@@ -70,3 +70,14 @@ for review and a push-triggered build for the repository's own deployment.
 
 The remaining 9 source projects, coverage-gap review, rollback queue and full
 11-source acceptance remain intentionally outside this first public build.
+
+## DMA branch extension
+
+The `codex/dma-official-evidence` branch adds a reviewed DMA fixture without
+copying the upstream source tree. It records three independent official
+decisions for Alphabet: DMA.100193 / Google Search (€460m), DMA.100075 / Google
+Play (€430m), and DMA.100209 / Google Search Article 6(11) specification
+measures (no fine). The two implementation milestones stay on their original
+case chains and do not add penalties. The branch pins the upstream repository
+head at `f848343e942efd0f48960ee45a4c1900049b7d2d` and keeps the three official
+URLs in `pilot-data/verified-updates.json`.

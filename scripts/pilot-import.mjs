@@ -66,7 +66,7 @@ function normalizeUpdate(update, translations) {
     publishedDate: item.publishedDate,
     pageOrParagraph: item.pageOrParagraph,
     excerpt: item.excerpt.zh,
-    verifiedAt: CHECKED_AT,
+    verifiedAt: item.verifiedAt || update.verifiedAt || CHECKED_AT,
     status: 'verified',
   }))
   const evidenceIds = evidence.map((item) => item.id)
@@ -103,6 +103,7 @@ function normalizeUpdate(update, translations) {
   update.events.forEach((item) => addTranslation(translations, 'events', item.id, { label: item.label, description: item.description }))
   if (update.recordKind !== 'case') return { procedure: { ...common, recordKind: update.recordKind }, events, evidence }
 
+  const hasAmount = Boolean(update.amount)
   const penaltyId = `${update.id}-penalty`
   const decisionId = `${update.id}-decision`
   const caseRecord = {
@@ -110,7 +111,7 @@ function normalizeUpdate(update, translations) {
     recordKind: 'case',
     decisionDate: update.decisionDate,
     publicationDate: update.publicationDate,
-    initialAmountIds: [penaltyId],
+    initialAmountIds: hasAmount ? [penaltyId] : [],
     identityNote: 'Official decision imported from a reviewed public fixture; the controlled baseline did not contain this matter.',
   }
   const decision = {
@@ -119,17 +120,17 @@ function normalizeUpdate(update, translations) {
     kind: 'decision',
     date: update.decisionDate,
     label: update.title.en,
-    amountIds: [penaltyId],
+    amountIds: hasAmount ? [penaltyId] : [],
     evidenceIds,
   }
-  const penalty = {
+  const penalty = hasAmount ? {
     id: penaltyId,
     caseId: update.id,
     amount: update.amount,
     decisionDate: update.decisionDate,
     currentStatus: update.status,
     sourceIds: update.sourceIds,
-  }
+  } : null
   return { caseRecord, decision, penalty, events, evidence }
 }
 
@@ -181,6 +182,29 @@ function sourceRows(updates) {
       publicBuild: true,
       publicDataPolicy: 'public',
     },
+    {
+      id: 'dma',
+      name: 'DMA official decisions',
+      shortName: 'DMA',
+      repository: 'https://github.com/xuzhujie/dma-enforcement-tracker.git',
+      localCheckout: null,
+      remoteHead: 'f848343e942efd0f48960ee45a4c1900049b7d2d',
+      checkedOutCommit: null,
+      dataEntry: 'pilot-data/verified-updates.json (three official decision URLs and own normalized facts)',
+      license: 'No local project content copied; official-source facts and own summaries only',
+      updateMethod: 'Reviewed official EUR-Lex / Publications Office decision fixtures; no automatic refresh is enabled in v1',
+      status: 'connected',
+      scope: 'Alphabet DMA.100193, DMA.100075 and independent DMA.100209 specification decision',
+      coverageClass: '现有来源覆盖',
+      lastSuccessfulAt: AS_OF,
+      fetchedAt: AS_OF,
+      recordCount: updates.dma.length,
+      loadedRecordCount: updates.dma.length,
+      caseCount: updates.dma.filter((item) => item.recordKind === 'case').length,
+      note: 'The upstream single-point UI was not reused; the public build uses three independently verified official decision records.',
+      publicBuild: true,
+      publicDataPolicy: 'public',
+    },
   ]
 }
 
@@ -212,12 +236,12 @@ function buildSnapshot(previous) {
   const combined = Object.fromEntries(COLLECTIONS.map((key) => [key, [...(base[key] || [])]]))
   const translations = emptyTranslations()
   addBaseTranslations(base, translations)
-  for (const update of [...updates.aiAct, ...updates.dsa]) {
+  for (const update of [...updates.aiAct, ...updates.dsa, ...updates.dma]) {
     const normalized = normalizeUpdate(update, translations)
     if (normalized.caseRecord) {
       combined.cases.push(normalized.caseRecord)
       combined.decisions.push(normalized.decision)
-      combined.penalties.push(normalized.penalty)
+      if (normalized.penalty) combined.penalties.push(normalized.penalty)
     } else {
       combined.procedures.push(normalized.procedure)
     }
@@ -281,6 +305,7 @@ const report = {
   stage: {
     aiVerifiedUpdates: built.updates.aiAct.length,
     dsaVerifiedUpdates: built.updates.dsa.length,
+    dmaVerifiedUpdates: built.updates.dma.length,
     controlledReplayBaselineHasAliExpress: !readJson('pilot-data/base-records.json').cases.some((item) => item.rawRecordId === 'ec-aliexpress-2024'),
   },
   snapshotCounts: Object.fromEntries(COLLECTIONS.map((key) => [key, built.snapshot[key].length])),
@@ -292,6 +317,10 @@ const report = {
     article39CurrentDeadline: built.snapshot.events.some((item) => item.id === 'dsa-article-39-ad-repositories-2026-current-deadline' && item.date === '2026-12-09'),
     article39KeepsHistoricalDate: built.snapshot.events.some((item) => item.id === 'dsa-article-39-ad-repositories-2026-old-deadline' && item.date === '2026-12-02'),
     aliExpressRetained: built.snapshot.cases.filter((item) => item.rawRecordId === 'ec-aliexpress-2024').length === 1,
+    dmaSearchReference: built.snapshot.cases.some((item) => item.officialReference === 'DMA.100193' && item.rawRecordId === 'DMA.100193'),
+    dmaPlayReference: built.snapshot.cases.some((item) => item.officialReference === 'DMA.100075' && item.rawRecordId === 'DMA.100075'),
+    dmaSpecificationSeparate: built.snapshot.cases.some((item) => item.officialReference === 'DMA.100209') && !built.snapshot.penalties.some((item) => item.caseId === 'dma-alphabet-specification-2026'),
+    dmaFinesTotalOnce: built.snapshot.penalties.filter((item) => ['dma-alphabet-search-2026', 'dma-alphabet-play-2026'].includes(item.caseId)).reduce((total, item) => total + (item.amount.minorUnits || 0), 0) === 89000000000,
     noGdprOrReferenceData: !Object.keys(built.snapshot).some((key) => /gdpr|reference/i.test(key)),
   },
 }
