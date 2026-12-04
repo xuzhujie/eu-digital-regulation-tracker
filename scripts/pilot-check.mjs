@@ -111,6 +111,7 @@ assert.equal(dmaAlphabet.penalties.some((item) => item.caseId === 'dma-alphabet-
 assert.equal(buildMetrics(dmaAlphabet, snapshot).finesDecided, 89000000000, 'Alphabet DMA fines must total €890m once')
 assert.equal(dmaExport.cases.length, 2, 'DMA export must match the enforcement-case list')
 assert.equal(dmaExport.procedures.length, 1, 'DMA export must retain the regulatory decision')
+assert.equal(dmaExport.decisions.filter((item) => item.procedureId === 'dma-alphabet-specification-2026').length, 1, 'DMA export must retain the decision layer for the regulatory update')
 assert.equal(dmaExport.penalties.length, 2, 'DMA export must match dashboard penalties')
 assert.equal(dmaExport.metrics.finesDecided, buildMetrics(dmaAlphabet, snapshot).finesDecided, 'DMA export fine metric must match dashboard')
 for (const url of [

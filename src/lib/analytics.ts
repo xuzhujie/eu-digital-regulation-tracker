@@ -108,12 +108,13 @@ export function filterSnapshot(snapshot: Snapshot, filters: FilterState = DEFAUL
   const cases = matchingCases.filter((item) => inYear(item.decisionDate ?? ''))
   const procedures = matchingProcedures.filter((item) => inYear(item.decisionDate ?? snapshot.events.find((event) => event.procedureId === item.id)?.date ?? ''))
   const caseIds = new Set(cases.map((item) => item.id))
+  const procedureIds = new Set(procedures.map((item) => item.id))
   const activityCaseIds = new Set(matchingCases.map((item) => item.id))
   const activityProcedureIds = new Set(matchingProcedures.map((item) => item.id))
   return {
     cases,
     procedures,
-    decisions: snapshot.decisions.filter((item) => caseIds.has(item.caseId)),
+    decisions: snapshot.decisions.filter((item) => (item.caseId && caseIds.has(item.caseId)) || (item.procedureId && procedureIds.has(item.procedureId))),
     penalties: snapshot.penalties.filter((item) => caseIds.has(item.caseId)),
     events: snapshot.events.filter((item) => inYear(item.date) && ((item.caseId && activityCaseIds.has(item.caseId)) || (item.procedureId && activityProcedureIds.has(item.procedureId)))),
     remedies: snapshot.remedies.filter((item) => inYear(item.date) && activityCaseIds.has(item.caseId)),

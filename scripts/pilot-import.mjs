@@ -101,7 +101,19 @@ function normalizeUpdate(update, translations) {
   addTranslation(translations, translationCollection, update.id, { title: update.title, summary: update.summary })
   update.evidence.forEach((item) => addTranslation(translations, 'evidence', item.id, { title: item.title, excerpt: item.excerpt }))
   update.events.forEach((item) => addTranslation(translations, 'events', item.id, { label: item.label, description: item.description }))
-  if (update.recordKind !== 'case') return { procedure: { ...common, recordKind: update.recordKind }, events, evidence }
+  if (update.recordKind !== 'case') {
+    const decisionEvent = update.events.find((item) => item.kind === 'decision')
+    const decision = update.officialReference && decisionEvent ? {
+      id: `${update.id}-decision`,
+      procedureId: update.id,
+      kind: 'decision',
+      date: decisionEvent.date,
+      label: update.title.en,
+      amountIds: [],
+      evidenceIds,
+    } : null
+    return { procedure: { ...common, recordKind: update.recordKind, ...(update.decisionDate ? { decisionDate: update.decisionDate } : {}) }, decision, events, evidence }
+  }
 
   const hasAmount = Boolean(update.amount)
   const penaltyId = `${update.id}-penalty`
@@ -244,6 +256,7 @@ function buildSnapshot(previous) {
       if (normalized.penalty) combined.penalties.push(normalized.penalty)
     } else {
       combined.procedures.push(normalized.procedure)
+      if (normalized.decision) combined.decisions.push(normalized.decision)
     }
     combined.events.push(...normalized.events)
     combined.evidence.push(...normalized.evidence)
