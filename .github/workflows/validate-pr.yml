@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - run: npm ci
       - run: |
           npm run pilot:import
@@ -26,3 +26,5 @@ jobs:
           npm run pilot:check
           npm run lint
           npm run build
+      - run: node scripts/public-artifact-check.mjs
+      - run: node scripts/public-artifact-check.test.mjs
