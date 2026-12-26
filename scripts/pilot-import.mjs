@@ -5,6 +5,8 @@ import path from 'node:path'
 import { applyReviewedDsaDelta } from './lib/reviewed-dsa-delta.mjs'
 import { applyReviewedDsaIntake } from './lib/reviewed-dsa-intake.mjs'
 import { verifyIntakeStages } from './lib/dsa-intake-check.mjs'
+import { applyReviewedLegislation } from './lib/reviewed-legislation.mjs'
+import { verifyLegislation } from './lib/legislation-check.mjs'
 import { assertRegulatoryBoundary } from './lib/regulatory-boundary.mjs'
 
 const ROOT = process.cwd()
@@ -312,6 +314,14 @@ assert.throws(()=>applyReviewedDsaDelta(syntheticConflict,reviewedDsaBytes),/row
 const intakeBytes=fs.readFileSync(path.join(DATA,'reviewed-dsa-intake-2026-12-26.json'))
 built.snapshot = applyReviewedDsaIntake(oldStage,intakeBytes,previous)
 const intakeStages = verifyIntakeStages(oldStage,built.snapshot,intakeBytes)
+assert.deepEqual(applyReviewedDsaIntake(built.snapshot,intakeBytes,built.snapshot),built.snapshot)
+assert.throws(()=>applyReviewedDsaIntake(built.snapshot,Buffer.concat([intakeBytes,Buffer.from(' ')])),/hash mismatch/)
+const changed=structuredClone(built.snapshot);changed.cases.find(x=>x.id==='dsa-temu-art34-risk-assessment-2026').title='synthetic conflict'
+assert.throws(()=>applyReviewedDsaIntake(changed,intakeBytes),/row conflict/)
+const dsaStage=built.snapshot
+const legislationBytes=fs.readFileSync(path.join(DATA,'reviewed-legislation-2026-12-26.json'))
+built.snapshot=applyReviewedLegislation(dsaStage,legislationBytes,previous)
+const legislationChecks=verifyLegislation(dsaStage,built.snapshot,legislationBytes)
 built.sources = built.snapshot.sources
 assertRegulatoryBoundary(built.snapshot)
 const diff = diffCollections(previous, built.snapshot)
@@ -334,6 +344,8 @@ const report = {
   stage: {
     priorDsaReplayVerified: true,
     intakeStages,
+    priorIntakeReplayVerified: true,
+    legislationChecks,
     aiVerifiedUpdates: built.updates.aiAct.length,
     dsaVerifiedUpdates: built.updates.dsa.length,
     dmaVerifiedUpdates: built.updates.dma.length,

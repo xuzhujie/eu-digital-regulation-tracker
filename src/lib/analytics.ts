@@ -29,6 +29,7 @@ export function parseQuery(search: string): FilterState {
     view: (params.get('view') as FilterState['view']) ?? 'all',
     caseId: params.get('case') ?? '',
   }
+  const phase = params.get('phase'); if(phase && phase !== 'all') filters.phase = phase
   const procedureId = params.get('procedure')
   return procedureId ? { ...filters, procedureId } : filters
 }
@@ -103,10 +104,12 @@ export function filterSnapshot(snapshot: Snapshot, filters: FilterState = DEFAUL
   // Activity follows its own date but inherits the parent's non-date filters.
   const activityFilters = { ...normalized, year: 'all' }
   const inYear = (date: string) => normalized.year === 'all' || date.startsWith(normalized.year)
-  const matchingCases = snapshot.cases.filter((item) => commonMatch(item, snapshot, activityFilters, ''))
-  const matchingProcedures = snapshot.procedures.filter((item) => commonMatch(item, snapshot, activityFilters, ''))
+  const phaseActive=Boolean(normalized.phase && normalized.phase !== 'all')
+  const phaseMatches = (event: Snapshot['events'][number]) => !phaseActive || event.legalStage === normalized.phase
+  const matchingCases = (phaseActive ? [] : snapshot.cases).filter((item) => commonMatch(item, snapshot, activityFilters, ''))
+  const matchingProcedures = snapshot.procedures.filter((item) => commonMatch(item, snapshot, activityFilters, '') && (!phaseActive || snapshot.events.some(e=>e.procedureId===item.id&&phaseMatches(e))))
   const cases = matchingCases.filter((item) => inYear(item.decisionDate ?? ''))
-  const procedures = matchingProcedures.filter((item) => inYear(item.decisionDate ?? snapshot.events.find((event) => event.procedureId === item.id)?.date ?? ''))
+  const procedures = matchingProcedures.filter((item) => item.recordKind==='timeline' && snapshot.events.some(e=>e.procedureId===item.id&&e.legalStage) ? snapshot.events.some(e=>e.procedureId===item.id&&inYear(e.date)&&phaseMatches(e)) : inYear(item.decisionDate ?? snapshot.events.find((event) => event.procedureId === item.id)?.date ?? ''))
   const caseIds = new Set(cases.map((item) => item.id))
   const procedureIds = new Set(procedures.map((item) => item.id))
   const activityCaseIds = new Set(matchingCases.map((item) => item.id))
@@ -116,9 +119,10 @@ export function filterSnapshot(snapshot: Snapshot, filters: FilterState = DEFAUL
     procedures,
     decisions: snapshot.decisions.filter((item) => (item.caseId && caseIds.has(item.caseId)) || (item.procedureId && procedureIds.has(item.procedureId))),
     penalties: snapshot.penalties.filter((item) => caseIds.has(item.caseId)),
-    events: snapshot.events.filter((item) => inYear(item.date) && ((item.caseId && activityCaseIds.has(item.caseId)) || (item.procedureId && activityProcedureIds.has(item.procedureId)))),
+    events: snapshot.events.filter((item) => inYear(item.date) && phaseMatches(item) && ((item.caseId && activityCaseIds.has(item.caseId)) || (item.procedureId && activityProcedureIds.has(item.procedureId)))),
     remedies: snapshot.remedies.filter((item) => inYear(item.date) && activityCaseIds.has(item.caseId)),
     recalls: snapshot.recalls.filter((item) => {
+      if (phaseActive) return false
       if (normalized.source !== 'all' && item.sourceId !== normalized.source) return false
       if (normalized.regulation !== 'all' && !['CRA', 'GPSR'].includes(normalized.regulation)) return false
       if (normalized.country !== 'all' && item.countryCode !== normalized.country) return false

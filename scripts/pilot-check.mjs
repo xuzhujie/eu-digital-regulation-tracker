@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import { applyReviewedDsaIntake } from './lib/reviewed-dsa-intake.mjs'
+import { applyReviewedLegislation } from './lib/reviewed-legislation.mjs'
 import { assertRegulatoryBoundary } from './lib/regulatory-boundary.mjs'
 import { verifyRegulatoryMetrics } from './lib/regulatory-metrics-check.mjs'
 import { buildMetrics, exportFiltered, filterSnapshot } from './lib/analytics.mjs'
@@ -75,11 +75,11 @@ assert.ok(!snapshot.penalties.some(p => /minor-account|formal-opening/.test(p.ca
 assert.equal(snapshot.events.filter(e => e.caseId === 'dsa-aliexpress-2026' && e.kind === 'remedy').length, 1)
 assert.equal(report.stage.priorDsaReplayVerified,true)
 assert.equal(report.stage.intakeStages.status,'pass')
-const intakeBytes=fs.readFileSync(path.join(root,'pilot-data/reviewed-dsa-intake-2026-12-26.json'))
-assert.deepEqual(applyReviewedDsaIntake(snapshot,intakeBytes,snapshot),snapshot)
-assert.throws(()=>applyReviewedDsaIntake(snapshot,Buffer.concat([intakeBytes,Buffer.from(' ')])),/hash mismatch/)
-const changed=structuredClone(snapshot);changed.cases.find(x=>x.id==='dsa-temu-art34-risk-assessment-2026').title='synthetic conflict'
-assert.throws(()=>applyReviewedDsaIntake(changed,intakeBytes),/row conflict/)
+assert.equal(report.stage.priorIntakeReplayVerified,true)
+assert.equal(report.stage.legislationChecks.status,'pass')
+const legislationBytes=fs.readFileSync(path.join(root,'pilot-data/reviewed-legislation-2026-12-26.json'))
+assert.deepEqual(applyReviewedLegislation(snapshot,legislationBytes,snapshot),snapshot)
+assert.throws(()=>applyReviewedLegislation(snapshot,Buffer.concat([legislationBytes,Buffer.from(' ')])),/hash mismatch/)
 assert.equal(dsaAliExpress.cases.length, 1, 'dashboard filter must show one AliExpress case')
 assert.equal(dsaExport.cases.length, 1, 'download must show the same one AliExpress case')
 assert.equal(dsaExport.events.filter((item) => item.id === 'dsa-aliexpress-2026-decision').length, 1, 'download must contain the decision event once')

@@ -227,3 +227,11 @@ kbd { border: 1px solid #3e444b; color: var(--muted); background: #24282d; borde
 [data-theme="light"] .evidence-list a { background: rgba(31, 48, 61, .02); }
 [data-theme="light"] .timeline-row:not(:last-child) .timeline-line::after { background: #d7c2b2; }
 [data-theme="light"] .loading-mark { border-color: #d9bca8; }
+
+/* Long legal references and titles must not push the drawer close button off-screen. */
+.case-drawer { overflow-x: hidden; }
+.drawer-top > .icon-button { flex: 0 0 31px; }
+.drawer-title-row > div { min-width: 0; overflow-wrap: anywhere; }
+.drawer-title-row > .status-badge { flex-shrink: 0; max-width: 45%; white-space: normal; }
+.drawer-stat-grid > div { min-width: 0; overflow-wrap: anywhere; }
+.filter-section > .panel-note { display: block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

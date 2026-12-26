@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "upstream": [
+    {
+      "sourceId": "data-act",
+      "repository": "https://github.com/xuzhujie/DataAct-enforcement-tracker.git",
+      "commit": "5995ee0001a53480a062c5e882306f7702749b91",
+      "sourceIdHint": "eu-data-act",
+      "coverage": "Existing regulation source and 2024/2025 timeline; selected new Article 29 milestone independently evidenced."
+    },
+    {
+      "sourceId": "cra",
+      "repository": "https://github.com/xuzhujie/CRA-enforcement-tracker.git",
+      "commit": "826785b1e2c7e28695699bc2a97165a6adaed808",
+      "sourceIdHint": "cra",
+      "coverage": "Existing CRA summary/Safety Gate/ENISA scope; German Gazette law independently evidenced; no safety recall copied."
+    }
+  ],
+  "matters": [
+    {
+      "id": "eu-data-act-art29-switching-charges",
+      "sourceId": "data-act",
+      "country": "EU",
+      "countryCode": "EU",
+      "authority": {
+        "id": "eu-legislators",
+        "name": {
+          "zh": "欧洲议会与欧盟理事会",
+          "en": "European Parliament and Council"
+        },
+        "role": {
+          "zh": "欧盟立法机关",
+          "en": "Union legislature"
+        }
+      },
+      "entity": {
+        "id": "data-act-processing-providers",
+        "name": {
+          "zh": "适用的数据处理服务提供商",
+          "en": "In-scope data processing service providers"
+        }
+      },
+      "legalBasis": {
+        "id": "data-act-art29-31-50",
+        "family": "Data Act",
+        "label": "Data Act",
+        "provision": "Regulation (EU) 2023/2854, Articles 29, 31, 50",
+        "jurisdiction": "EU",
+        "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng/pdf"
+      },
+      "officialReference": "Regulation (EU) 2023/2854",
+      "rawRecordId": "CELEX:32023R2854:art29",
+      "status": "application_scheduled",
+      "title": {
+        "zh": "Data Act 第29条：切换收费退出时间线",
+        "en": "Data Act Article 29: withdrawal of switching charges"
+      },
+      "summary": {
+        "zh": "法规已经生效并一般适用。第29条第1款规定自2027年1月12日起，对适用的数据处理服务切换不得向客户收取切换费用。过渡期缩减费用不得超过直接切换成本；一般服务费、提前终止合同的违约费用及第31条例外仍需分别判断，不能说所有云服务费用免费。",
+        "en": "The regulation is already in force and generally applicable. Article 29(1) removes switching charges for in-scope data processing service switching from 12 January 2027. Transitional reduced charges cannot exceed directly related switching costs. Ordinary service fees, early-termination penalties and Article 31 exceptions need separate assessment; this is not a blanket free-cloud rule."
+      },
+      "evidence": {
+        "id": "eu-data-act-art29-switching-charges-oj",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng/pdf",
+        "publishedDate": "2023-12-22",
+        "publisher": "European Union – Official Journal",
+        "title": {
+          "zh": "Data Act 欧盟官方公报原文",
+          "en": "Data Act authentic Official Journal text"
+        },
+        "excerpt": {
+          "zh": "第29条分期取消切换费用；第31条规定定制非规模化服务和限时非生产测试的例外；第50条另列一般适用日期。",
+          "en": "Article 29 phases out switching charges, Article 31 provides tailored-service and limited non-production testing exceptions, and Article 50 sets general application dates."
+        },
+        "pageOrParagraph": "OJ L 22.12.2023, Articles 29(1)–(4), 31(1)–(3), 50 (pp.56, 71)",
+        "verifiedAt": "2026-12-26"
+      },
+      "events": [
+        {
+          "id": "eu-data-act-art29-switching-charges-signed",
+          "date": "2023-12-13",
+          "phase": "signed",
+          "label": {
+            "zh": "法规签署",
+            "en": "Regulation signed"
+          },
+          "description": {
+            "zh": "法规文末日期为2023年12月13日，不是公报刊载日。",
+            "en": "The date at the end of the regulation is 13 December, not OJ publication."
+          }
+        },
+        {
+          "id": "eu-data-act-art29-switching-charges-published",
+          "date": "2023-12-22",
+          "phase": "published",
+          "label": {
+            "zh": "官方公报刊载",
+            "en": "Official Journal publication"
+          },
+          "description": {
+            "zh": "欧盟官方公报2023/2854。",
+            "en": "Official Journal L 2023/2854."
+          }
+        },
+        {
+          "id": "eu-data-act-art29-switching-charges-force",
+          "date": "2024-01-11",
+          "phase": "entry_into_force",
+          "label": {
+            "zh": "法规生效",
+            "en": "Regulation entered into force"
+          },
+          "description": {
+            "zh": "第50条：公报刊载后第二十日；第29条的直接成本过渡期自此起算。",
+            "en": "Article 50: twentieth day after publication; the transitional charging window under Article 29 starts here."
+          }
+        },
+        {
+          "id": "eu-data-act-art29-switching-charges-general-apply",
+          "date": "2025-09-12",
+          "phase": "application",
+          "label": {
+            "zh": "一般适用日期",
+            "en": "General application"
+          },
+          "description": {
+            "zh": "第50条规定一般适用；具体条款仍须分别确认。",
+            "en": "Article 50 sets general application; specific obligations have their own dates."
+          }
+        },
+        {
+          "id": "eu-data-act-art29-switching-charges-no-switching-charges",
+          "date": "2027-01-12",
+          "phase": "application",
+          "label": {
+            "zh": "切换收费取消（已定未来适用日）",
+            "en": "Switching charges withdrawn (scheduled application)"
+          },
+          "description": {
+            "zh": "第29(1)条仅限适用的数据处理服务切换；第31条定制非规模化及限时非生产测试例外，不代表所有费用均免费。",
+            "en": "Article 29(1) applies to in-scope switching; Article 31 exceptions cover qualifying custom non-scale and limited non-production testing services. Not a general fee waiver."
+          }
+        }
+      ]
+    },
+    {
+      "id": "de-cra-implementation-2026-355",
+      "sourceId": "cra",
+      "country": "Germany",
+      "countryCode": "DE",
+      "authority": {
+        "id": "de-federal-legislature",
+        "name": {
+          "zh": "德国联邦立法机关",
+          "en": "German federal legislature"
+        },
+        "role": {
+          "zh": "德国CRA实施立法机关",
+          "en": "National CRA implementing legislature"
+        }
+      },
+      "entity": {
+        "id": "cra-digital-product-operators",
+        "name": {
+          "zh": "含数字元素产品经济运营者",
+          "en": "Economic operators for products with digital elements"
+        }
+      },
+      "legalBasis": {
+        "id": "cra-de-bgbl-2026-355",
+        "family": "CRA",
+        "label": "German CRA implementing law",
+        "provision": "BGBl. 2026 I Nr. 355, Article 4(1)–(2)",
+        "jurisdiction": "DE",
+        "sourceUrl": "https://www.recht.bund.de/bgbl/1/2026/355/regelungstext.pdf?__blob=publicationFile&v=1"
+      },
+      "officialReference": "BGBl. 2026 I Nr. 355",
+      "rawRecordId": "DE:BGBl:2026:I:355",
+      "status": "partially_in_force",
+      "title": {
+        "zh": "德国 CRA 实施法：机关职责与分期生效",
+        "en": "Germany CRA implementing law: authorities and phased entry into force"
+      },
+      "summary": {
+        "zh": "法律2026年11月20日签署，25日刊登。第4(1)条指定 BSIG §3(1)第2句第30、31项、§5(3)第2句第5、6项、§66及法律第2、3条于11月26日生效；其余按第4(2)条于2027年12月11日生效。BSI 获市场监督/通报机关及 CSIRT 职责；不表示新增罚款、已发生执法或德国其余CRA实施条款提前生效。",
+        "en": "Signed 20 November 2026 and published on 25 November. Article 4(1) brings BSIG §3(1) sentence 2 nos.30–31, §5(3) sentence 2 nos.5–6, §66 and Act Articles 2–3 into force on 26 November. The remaining provisions enter into force on 11 December 2027 under Article 4(2). BSI functions include market supervision, notification and CSIRT roles; no new fine, enforcement action or early start of remaining national provisions is inferred."
+      },
+      "evidence": {
+        "id": "de-cra-implementation-2026-355-gazette",
+        "url": "https://www.recht.bund.de/bgbl/1/2026/355/regelungstext.pdf?__blob=publicationFile&v=1",
+        "publishedDate": "2026-11-25",
+        "publisher": "Bundesministerium der Justiz und für Verbraucherschutz",
+        "title": {
+          "zh": "德国联邦公报 CRA 实施法第355号原件",
+          "en": "German Federal Gazette CRA implementing Act No.355"
+        },
+        "excerpt": {
+          "zh": "公报封面日期2026年11月25日，法律签署日期20日；第4条列明次日生效条款及其余2027年12月11日生效。",
+          "en": "The cover is dated 25 November and the Act signed on 20 November; Article 4 enumerates next-day provisions and the remainder entering into force on 11 December 2027."
+        },
+        "pageOrParagraph": "BGBl 2026 I Nr.355 p.1, Art.1 p.2, Art.4 p.4",
+        "verifiedAt": "2026-12-26"
+      },
+      "events": [
+        {
+          "id": "de-cra-implementation-2026-355-signed",
+          "date": "2026-11-20",
+          "phase": "signed",
+          "label": {
+            "zh": "实施法签署",
+            "en": "Implementing law signed"
+          },
+          "description": {
+            "zh": "官方公报所载签署日，不推为议会最终表决日期。",
+            "en": "Signature date recorded by the gazette; not an asserted final parliamentary vote date."
+          }
+        },
+        {
+          "id": "de-cra-implementation-2026-355-published",
+          "date": "2026-11-25",
+          "phase": "published",
+          "label": {
+            "zh": "联邦公报刊登",
+            "en": "Federal Gazette publication"
+          },
+          "description": {
+            "zh": "BGBl.2026 I Nr.355。",
+            "en": "BGBl. 2026 I No.355."
+          }
+        },
+        {
+          "id": "de-cra-implementation-2026-355-partial-force",
+          "date": "2026-11-26",
+          "phase": "entry_into_force",
+          "label": {
+            "zh": "列明的部分条款生效",
+            "en": "Specified provisions entered into force"
+          },
+          "description": {
+            "zh": "第4(1)条，BSIG §3、§5指定项、§66及实施法第2、3条。",
+            "en": "Article 4(1): specified BSIG §3 and §5 items, §66, and implementing Act Articles 2–3."
+          }
+        },
+        {
+          "id": "de-cra-implementation-2026-355-remaining-force",
+          "date": "2027-12-11",
+          "phase": "entry_into_force",
+          "label": {
+            "zh": "其余条款生效（已定未来日期）",
+            "en": "Remaining provisions enter into force (scheduled)"
+          },
+          "description": {
+            "zh": "第4(2)条；不得将尚未生效条款或处罚程序标为当前已适用。",
+            "en": "Article 4(2); remaining provisions are not treated as already effective or enforced."
+          }
+        }
+      ]
+    }
+  ]
+}

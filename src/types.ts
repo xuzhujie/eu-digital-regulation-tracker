@@ -178,6 +178,8 @@ export interface Penalty {
   sourceIds: string[]
 }
 
+export type LegalStage = 'signed' | 'published' | 'entry_into_force' | 'application'
+
 export interface Event {
   id: string
   caseId?: string
@@ -185,6 +187,7 @@ export interface Event {
   date: string
   label: string
   kind: 'procedure' | 'decision' | 'appeal' | 'remedy' | 'recall' | 'review' | 'register'
+  legalStage?: LegalStage
   description: string
   evidenceIds: string[]
 }
@@ -278,6 +281,7 @@ export interface FilterState {
   view: 'all' | 'cases' | 'events' | 'recalls' | 'coverage'
   caseId: string
   procedureId?: string
+  phase?: string
 }
 
 export interface FilteredView {
