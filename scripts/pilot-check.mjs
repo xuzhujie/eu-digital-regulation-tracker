@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { applyReviewedDsaDelta } from './lib/reviewed-dsa-delta.mjs'
 import { buildMetrics, exportFiltered, filterSnapshot } from './lib/analytics.mjs'
 
 const root = process.cwd()
@@ -60,13 +61,24 @@ const dsaExport = JSON.parse(exportFiltered(snapshot, {
   view: 'cases',
   caseId: '',
 }))
-assert.equal(dsa2026.cases.length, 1)
+assert.equal(dsa2026.cases.length, 2)
+assert.equal(buildMetrics(dsa2026, snapshot).finesDecided, 246000000000)
+assert.equal(snapshot.penalties.filter(p => p.caseId === 'dsa-tiktok-addictive-design-2026').length, 1)
+assert.equal(snapshot.penalties.find(p => p.caseId === 'dsa-tiktok-addictive-design-2026').amount.minorUnits, 191000000000)
+assert.ok(snapshot.procedures.some(p => p.id === 'dsa-tiktok-minor-account-preliminary-2026'))
+assert.ok(snapshot.procedures.some(p => p.id === 'dsa-tiktok-formal-opening-2024'))
+assert.ok(!snapshot.penalties.some(p => /minor-account|formal-opening/.test(p.caseId)))
+assert.equal(snapshot.events.filter(e => e.caseId === 'dsa-aliexpress-2026' && e.kind === 'remedy').length, 1)
+const delta = fs.readFileSync(path.join(root, 'pilot-data/reviewed-dsa-delta-2026-12-25.json'))
+assert.deepEqual(applyReviewedDsaDelta(snapshot,delta,snapshot),snapshot)
+assert.throws(()=>applyReviewedDsaDelta(snapshot,Buffer.concat([delta,Buffer.from(' ')])),/hash mismatch/)
+const changed = structuredClone(snapshot);changed.cases.find(x=>x.id==='dsa-aliexpress-2026').title='synthetic conflict';assert.throws(()=>applyReviewedDsaDelta(changed,delta),/row precondition/)
 assert.equal(dsaAliExpress.cases.length, 1, 'dashboard filter must show one AliExpress case')
 assert.equal(dsaExport.cases.length, 1, 'download must show the same one AliExpress case')
 assert.equal(dsaExport.events.filter((item) => item.id === 'dsa-aliexpress-2026-decision').length, 1, 'download must contain the decision event once')
 assert.equal(dsaExport.penalties.length, 1, 'download must contain the fine once')
 assert.equal(dsaExport.metrics.finesDecided, buildMetrics(dsaAliExpress, snapshot).finesDecided, 'download fine metric must match dashboard filter')
-assert.equal(snapshot.evidence.some((item) => item.url.includes('/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act')), true)
+assert.equal(snapshot.evidence.some((item) => item.url === 'https://cyprus.representation.ec.europa.eu/news/commission-fines-aliexpress-eur550-million-breaching-digital-services-act-2026-07-20_en' && item.publishedDate === '2026-07-20'), true)
 
 assert.equal(snapshot.sources.some((source) => source.id === 'dma'), true, 'DMA source must be connected')
 assert.equal(snapshot.sources.find((source) => source.id === 'dma')?.caseCount, 2, 'DMA source case count must exclude the regulatory decision')

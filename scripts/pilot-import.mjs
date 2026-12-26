@@ -1,6 +1,7 @@
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { applyReviewedDsaDelta } from './lib/reviewed-dsa-delta.mjs'
 
 const ROOT = process.cwd()
 const DATA = path.join(ROOT, 'pilot-data')
@@ -298,6 +299,9 @@ function buildSnapshot(previous) {
 
 const previous = fs.existsSync(SNAPSHOT_PATH) ? JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8')) : null
 const built = buildSnapshot(previous)
+const reviewedDsaBytes = fs.readFileSync(path.join(DATA, 'reviewed-dsa-delta-2026-12-25.json'))
+built.snapshot = applyReviewedDsaDelta(built.snapshot, reviewedDsaBytes, previous)
+built.sources = built.snapshot.sources
 const diff = diffCollections(previous, built.snapshot)
 writeJson(SNAPSHOT_PATH, built.snapshot)
 const report = {

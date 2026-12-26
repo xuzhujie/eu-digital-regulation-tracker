@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "reviewedSourceCommit": "21d650348f1f4aa42f898b7d8032fce093d04442",
+  "reviewedSourceSha256": "88dcdd2d5f45316b99e51e7f5a5a01b8ec8f9e9191203afc556daa0b4d6809a1",
+  "dataAsOf": "2026-12-25",
+  "sourceRecheckedOn": "2026-12-26",
+  "scope": "independently reviewed official facts and original normalized summaries only; not a copy of the upstream registry",
+  "citationRights": "European Commission, own normalized factual summaries; source attribution and changes indicated; official public source link required. No third-party raw material or private references.",
+  "rows": [
+    {
+      "collection": "sources",
+      "id": "dsa",
+      "previousHash": "2c01aadce7d6e94ef647b6893d346b62b012eeb16d00da7d44982e95a4b42b43",
+      "record": {
+        "id": "dsa",
+        "name": "DSA official updates",
+        "shortName": "DSA",
+        "repository": "https://github.com/xuzhujie/dsa-enforcement-tracker.git",
+        "localCheckout": null,
+        "remoteHead": "21d650348f1f4aa42f898b7d8032fce093d04442",
+        "checkedOutCommit": null,
+        "dataEntry": "pilot-data/base-records.json and pilot-data/verified-updates.json",
+        "license": "No local project content copied; official-source facts and own summaries only",
+        "updateMethod": "Self-authored public fixture with official evidence; no automatic refresh is enabled in v1",
+        "status": "limited",
+        "scope": "X, AliExpress and TikTok addictive-design decisions plus selected DSA procedure and remedy events",
+        "coverageClass": "现有来源覆盖",
+        "lastSuccessfulAt": "2026-12-25",
+        "fetchedAt": "2026-12-25",
+        "recordCount": 7,
+        "loadedRecordCount": 7,
+        "caseCount": 3,
+        "note": "Selected reviewed facts from pinned DSA candidate; upstream review has broader umbrella records. No automated source refresh or full-law coverage claimed.",
+        "publicBuild": true,
+        "publicDataPolicy": "public"
+      }
+    },
+    {
+      "collection": "entities",
+      "id": "dsa-tiktok-technology",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-technology",
+        "legalName": "TikTok Technology Limited",
+        "brand": "TikTok",
+        "aliases": [
+          "TikTok"
+        ]
+      }
+    },
+    {
+      "collection": "legalBases",
+      "id": "dsa-tiktok-procedural-basis",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-procedural-basis",
+        "label": "Digital Services Act",
+        "family": "DSA",
+        "provision": "Procedural evidence; specific article not asserted in this projection",
+        "jurisdiction": "EU",
+        "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+      }
+    },
+    {
+      "collection": "cases",
+      "id": "dsa-aliexpress-2026",
+      "previousHash": "314b3529f6a08d179b058093ec8db1ad1edd93b6c332ee230fbc9c1182e89583",
+      "record": {
+        "id": "dsa-aliexpress-2026",
+        "sourceIds": [
+          "dsa"
+        ],
+        "authorityId": "ec",
+        "country": "EU",
+        "countryCode": "EU",
+        "entityId": "dsa-aliexpress-2024",
+        "title": "AliExpress：非法商品系统性风险",
+        "officialReference": null,
+        "rawRecordId": "ec-aliexpress-2024",
+        "rawPath": "pilot-data/verified-updates.json",
+        "status": "final",
+        "legalBasisIds": [
+          "dsa-art-34-35"
+        ],
+        "eventIds": [
+          "dsa-aliexpress-2026-decision",
+          "dsa-aliexpress-2026-action-plan-accepted-2026-12-16"
+        ],
+        "evidenceIds": [
+          "dsa-aliexpress-2026-evidence",
+          "dsa-aliexpress-remedy-2026-12-16-evidence"
+        ],
+        "verifiedAt": "2026-12-25",
+        "summary": "欧委会就 AliExpress 对非法商品系统性风险的评估和缓解不足作出 DSA 决定；该案在基线中缺失，本次官方输入只新增一个案件及一笔罚款。",
+        "recordKind": "case",
+        "decisionDate": "2026-07-20",
+        "publicationDate": "2026-07-20",
+        "initialAmountIds": [
+          "dsa-aliexpress-2026-penalty"
+        ],
+        "identityNote": "Official decision imported from a reviewed public fixture; the controlled baseline did not contain this matter."
+      }
+    },
+    {
+      "collection": "cases",
+      "id": "dsa-tiktok-addictive-design-2026",
+      "previousHash": null,
+      "record": {
+        "sourceIds": [
+          "dsa"
+        ],
+        "authorityId": "ec",
+        "country": "EU",
+        "countryCode": "EU",
+        "entityId": "dsa-tiktok-technology",
+        "officialReference": null,
+        "rawPath": "reviewed public official evidence (DSA review 21d650348f1f4aa42f898b7d8032fce093d04442)",
+        "verifiedAt": "2026-12-25",
+        "legalBasisIds": [
+          "dsa-art-34-35"
+        ],
+        "id": "dsa-tiktok-addictive-design-2026",
+        "recordKind": "case",
+        "rawRecordId": "ec-tiktok-2025-addictive-design-decision-2026-12-17",
+        "title": "TikTok：成瘾性设计风险决定",
+        "status": "final",
+        "decisionDate": "2026-12-17",
+        "publicationDate": "2026-12-17",
+        "initialAmountIds": [
+          "dsa-tiktok-addictive-design-2026-penalty"
+        ],
+        "eventIds": [
+          "dsa-tiktok-addictive-design-2026-preliminary",
+          "dsa-tiktok-addictive-design-2026-decision"
+        ],
+        "evidenceIds": [
+          "dsa-tiktok-addictive-design-2026-evidence-preliminary",
+          "dsa-tiktok-addictive-design-2026-evidence-decision"
+        ],
+        "summary": "仅纳入 12 月 17 日第 34、35 条成瘾性设计罚款决定及 2 月 6 日初步认定。7 月未成年人账户设置及研究者访问分别跟踪。具体决定编号、支付、上诉未核。",
+        "identityNote": "Reviewed individual workstream; upstream umbrella ID not a case key. Press reference IP/26/2854 is not a legal decision identifier."
+      }
+    },
+    {
+      "collection": "procedures",
+      "id": "dsa-tiktok-minor-account-preliminary-2026",
+      "previousHash": null,
+      "record": {
+        "sourceIds": [
+          "dsa"
+        ],
+        "authorityId": "ec",
+        "country": "EU",
+        "countryCode": "EU",
+        "entityId": "dsa-tiktok-technology",
+        "officialReference": null,
+        "rawPath": "reviewed public official evidence (DSA review 21d650348f1f4aa42f898b7d8032fce093d04442)",
+        "verifiedAt": "2026-12-25",
+        "legalBasisIds": [
+          "dsa-tiktok-procedural-basis"
+        ],
+        "id": "dsa-tiktok-minor-account-preliminary-2026",
+        "recordKind": "procedure",
+        "rawRecordId": "ec-tiktok-2025-2026-07-24-1",
+        "title": "TikTok 未成年人账户设置初步认定",
+        "status": "under_review",
+        "decisionDate": "2026-07-24",
+        "eventIds": [
+          "dsa-tiktok-minor-account-preliminary-2026-event"
+        ],
+        "evidenceIds": [
+          "dsa-tiktok-minor-account-preliminary-2026-evidence"
+        ],
+        "summary": "单列议题，未产生独立罚款；不能作为成瘾性设计罚款的同案事件。"
+      }
+    },
+    {
+      "collection": "procedures",
+      "id": "dsa-tiktok-formal-opening-2024",
+      "previousHash": null,
+      "record": {
+        "sourceIds": [
+          "dsa"
+        ],
+        "authorityId": "ec",
+        "country": "EU",
+        "countryCode": "EU",
+        "entityId": "dsa-tiktok-technology",
+        "officialReference": null,
+        "rawPath": "reviewed public official evidence (DSA review 21d650348f1f4aa42f898b7d8032fce093d04442)",
+        "verifiedAt": "2026-12-25",
+        "legalBasisIds": [
+          "dsa-tiktok-procedural-basis"
+        ],
+        "id": "dsa-tiktok-formal-opening-2024",
+        "recordKind": "procedure",
+        "rawRecordId": "ec-tiktok-2025-2024-02-17-3",
+        "title": "TikTok 多议题正式程序启动",
+        "status": "under_review",
+        "decisionDate": "2024-02-19",
+        "eventIds": [
+          "dsa-tiktok-formal-opening-2024-event"
+        ],
+        "evidenceIds": [
+          "dsa-tiktok-formal-opening-2024-evidence"
+        ],
+        "summary": "共同程序启动事件，非单独罚款，不自动归并各议题。"
+      }
+    },
+    {
+      "collection": "decisions",
+      "id": "dsa-tiktok-addictive-design-2026-decision",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-addictive-design-2026-decision",
+        "caseId": "dsa-tiktok-addictive-design-2026",
+        "kind": "decision",
+        "date": "2026-12-17",
+        "label": "TikTok: addictive-design risk decision",
+        "amountIds": [
+          "dsa-tiktok-addictive-design-2026-penalty"
+        ],
+        "evidenceIds": [
+          "dsa-tiktok-addictive-design-2026-evidence-decision"
+        ]
+      }
+    },
+    {
+      "collection": "penalties",
+      "id": "dsa-tiktok-addictive-design-2026-penalty",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-addictive-design-2026-penalty",
+        "caseId": "dsa-tiktok-addictive-design-2026",
+        "amount": {
+          "currency": "EUR",
+          "minorUnits": 191000000000,
+          "display": "€1.91bn",
+          "stage": "initial",
+          "countable": true,
+          "allocationStatus": "exact",
+          "label": "Initial DSA decision amount"
+        },
+        "decisionDate": "2026-12-17",
+        "currentStatus": "final",
+        "sourceIds": [
+          "dsa"
+        ]
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-aliexpress-2026-action-plan-accepted-2026-12-16",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-aliexpress-2026-action-plan-accepted-2026-12-16",
+        "caseId": "dsa-aliexpress-2026",
+        "date": "2026-12-16",
+        "label": "整改行动计划获接受",
+        "kind": "remedy",
+        "description": "截至 2027 年 9 月 4 日实施，不表示已完成或新增罚款。",
+        "evidenceIds": [
+          "dsa-aliexpress-remedy-2026-12-16-evidence"
+        ]
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-addictive-design-2026-decision",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-addictive-design-2026-decision",
+        "caseId": "dsa-tiktok-addictive-design-2026",
+        "date": "2026-12-17",
+        "label": "成瘾性设计不合规决定",
+        "kind": "decision",
+        "description": "19.1 亿欧元罚款，定期罚款有条件而非已产生。",
+        "evidenceIds": [
+          "dsa-tiktok-addictive-design-2026-evidence-decision"
+        ]
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-addictive-design-2026-preliminary",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-addictive-design-2026-preliminary",
+        "caseId": "dsa-tiktok-addictive-design-2026",
+        "date": "2026-02-06",
+        "label": "成瘾性设计初步认定",
+        "kind": "review",
+        "description": "同一成瘾设计议题的初步认定，非新增处罚。",
+        "evidenceIds": [
+          "dsa-tiktok-addictive-design-2026-evidence-preliminary"
+        ]
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-minor-account-preliminary-2026-event",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-minor-account-preliminary-2026-event",
+        "procedureId": "dsa-tiktok-minor-account-preliminary-2026",
+        "date": "2026-07-24",
+        "label": "TikTok 未成年人账户设置初步认定",
+        "kind": "review",
+        "description": "单列议题，未产生独立罚款；不能作为成瘾性设计罚款的同案事件。",
+        "evidenceIds": [
+          "dsa-tiktok-minor-account-preliminary-2026-evidence"
+        ]
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-formal-opening-2024-event",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-formal-opening-2024-event",
+        "procedureId": "dsa-tiktok-formal-opening-2024",
+        "date": "2024-02-19",
+        "label": "TikTok 多议题正式程序启动",
+        "kind": "procedure",
+        "description": "共同程序启动事件，非单独罚款，不自动归并各议题。",
+        "evidenceIds": [
+          "dsa-tiktok-formal-opening-2024-evidence"
+        ]
+      }
+    },
+    {
+      "collection": "remedies",
+      "id": "dsa-aliexpress-2026-action-plan-remedy",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-aliexpress-2026-action-plan-remedy",
+        "caseId": "dsa-aliexpress-2026",
+        "label": "Action plan accepted; implementation due 2027-09-04",
+        "status": "monitoring",
+        "date": "2026-12-16",
+        "evidenceIds": [
+          "dsa-aliexpress-remedy-2026-12-16-evidence"
+        ]
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-aliexpress-2026-evidence",
+      "previousHash": "f66bb048373ede89cba871ef766bbc8c21900e7cf2db66a70e2423d134eae82d",
+      "record": {
+        "id": "dsa-aliexpress-2026-evidence",
+        "title": "欧委会：对 AliExpress 处以 €550m DSA 罚款",
+        "publisher": "European Commission",
+        "url": "https://cyprus.representation.ec.europa.eu/news/commission-fines-aliexpress-eur550-million-breaching-digital-services-act-2026-07-20_en",
+        "publishedDate": "2026-07-20",
+        "pageOrParagraph": "Commission Representation in Cyprus official article, 20 July 2026; normalized factual summary",
+        "excerpt": "事实摘要（非引语）：官方公告记载决定主体、决定日期和 €550m 罚款金额。",
+        "verifiedAt": "2026-12-26",
+        "status": "verified"
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-aliexpress-remedy-2026-12-16-evidence",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-aliexpress-remedy-2026-12-16-evidence",
+        "title": "欧委会：接受 AliExpress 行动计划",
+        "publisher": "European Commission",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/aliexpress-outlines-corrective-measures-terminate-breaches-digital-services-act",
+        "publishedDate": "2026-12-16",
+        "pageOrParagraph": "official public announcement",
+        "excerpt": "事实摘要（非引语）：行动计划获接受，2027 年 9 月 4 日实施期限；不是已完成或新增罚款。",
+        "verifiedAt": "2026-12-25",
+        "status": "verified"
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-addictive-design-2026-evidence-decision",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-addictive-design-2026-evidence-decision",
+        "title": "欧委会：TikTok 成瘾性设计决定 IP/26/2854",
+        "publisher": "European Commission",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf",
+        "publishedDate": "2026-12-17",
+        "pageOrParagraph": "official public announcement",
+        "excerpt": "事实摘要（非引语）：欧委会就第 34、35 条作出 19.1 亿欧元罚款决定；2027 年 5 月底提交行动计划。未核支付、上诉及全文。",
+        "verifiedAt": "2026-12-25",
+        "status": "verified"
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-addictive-design-2026-evidence-preliminary",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-addictive-design-2026-evidence-preliminary",
+        "title": "欧委会：成瘾性设计初步认定",
+        "publisher": "European Commission",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act",
+        "publishedDate": "2026-02-06",
+        "pageOrParagraph": "official public announcement",
+        "excerpt": "事实摘要（非引语）：初步认定不预断最终结果。",
+        "verifiedAt": "2026-12-25",
+        "status": "verified"
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-minor-account-preliminary-2026-evidence",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-minor-account-preliminary-2026-evidence",
+        "title": "欧委会：未成年人账户安全初步认定",
+        "publisher": "European Commission",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminary-finds-tiktok-breach-digital-services-act-failing-ensure-safe-accounts-minors",
+        "publishedDate": "2026-07-24",
+        "pageOrParagraph": "official public announcement",
+        "excerpt": "事实摘要（非引语）：另一个未成年人账户设置议题，不是 12 月成瘾性设计罚款。",
+        "verifiedAt": "2026-12-25",
+        "status": "verified"
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-formal-opening-2024-evidence",
+      "previousHash": null,
+      "record": {
+        "id": "dsa-tiktok-formal-opening-2024-evidence",
+        "title": "欧委会：正式程序启动",
+        "publisher": "European Commission",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-tiktok-under-digital-services-act",
+        "publishedDate": "2024-02-19",
+        "pageOrParagraph": "official public announcement",
+        "excerpt": "事实摘要（非引语）：多项义务的共同启动程序。保留原来源事件标识，不将其视为另一笔罚款。",
+        "verifiedAt": "2026-12-25",
+        "status": "verified"
+      }
+    }
+  ],
+  "translations": [
+    {
+      "collection": "sources",
+      "id": "dsa",
+      "previousHash": "2f536375cb6511888cc0f2d0ca3c24694c1e0fabb8c76b47ecad02b4a723b640",
+      "record": {
+        "name": {
+          "zh": "DSA official updates",
+          "en": "DSA official updates"
+        },
+        "scope": {
+          "zh": "X, AliExpress and TikTok addictive-design decisions plus selected DSA procedure and remedy events",
+          "en": "X, AliExpress and TikTok addictive-design decisions plus selected DSA procedure and remedy events"
+        },
+        "coverageClass": {
+          "zh": "现有来源覆盖",
+          "en": "现有来源覆盖"
+        },
+        "note": {
+          "zh": "仅接入已经独立审核的 DSA 事实，非完整来源覆盖。",
+          "en": "Selected reviewed facts from pinned DSA candidate; upstream review has broader umbrella records. No automated source refresh or full-law coverage claimed."
+        }
+      }
+    },
+    {
+      "collection": "entities",
+      "id": "dsa-tiktok-technology",
+      "previousHash": null,
+      "record": {
+        "legalName": {
+          "zh": "TikTok Technology Limited",
+          "en": "TikTok Technology Limited"
+        },
+        "brand": {
+          "zh": "TikTok",
+          "en": "TikTok"
+        }
+      }
+    },
+    {
+      "collection": "cases",
+      "id": "dsa-tiktok-addictive-design-2026",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "TikTok：成瘾性设计风险决定",
+          "en": "TikTok: addictive-design risk decision"
+        },
+        "summary": {
+          "zh": "仅纳入 12 月 17 日第 34、35 条成瘾性设计罚款决定及 2 月 6 日初步认定。7 月未成年人账户设置及研究者访问分别跟踪。具体决定编号、支付、上诉未核。",
+          "en": "Only the December 17 Articles 34–35 addictive-design fine and February 6 preliminary finding enter this case. July minor-account and researcher-access workstreams are separate. Decision number, payment and appeal unverified."
+        }
+      }
+    },
+    {
+      "collection": "procedures",
+      "id": "dsa-tiktok-minor-account-preliminary-2026",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "TikTok 未成年人账户设置初步认定",
+          "en": "TikTok minor-account preliminary findings"
+        },
+        "summary": {
+          "zh": "单列议题，未产生独立罚款；不能作为成瘾性设计罚款的同案事件。",
+          "en": "Separate workstream, no fine; do not treat as an event in the addictive-design fine case."
+        }
+      }
+    },
+    {
+      "collection": "procedures",
+      "id": "dsa-tiktok-formal-opening-2024",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "TikTok 多议题正式程序启动",
+          "en": "TikTok multi-workstream proceedings opened"
+        },
+        "summary": {
+          "zh": "共同程序启动事件，非单独罚款，不自动归并各议题。",
+          "en": "Shared opening, not a separate fine; do not collapse its workstreams."
+        }
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-aliexpress-2026-action-plan-accepted-2026-12-16",
+      "previousHash": null,
+      "record": {
+        "label": {
+          "zh": "整改行动计划获接受",
+          "en": "Action plan accepted"
+        },
+        "description": {
+          "zh": "截至 2027 年 9 月 4 日实施，不表示已完成或新增罚款。",
+          "en": "Implementation due 4 September 2027; no confirmed completion or additional fine."
+        }
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-addictive-design-2026-decision",
+      "previousHash": null,
+      "record": {
+        "label": {
+          "zh": "成瘾性设计不合规决定",
+          "en": "Addictive-design non-compliance decision"
+        },
+        "description": {
+          "zh": "19.1 亿欧元罚款，定期罚款有条件而非已产生。",
+          "en": "EUR 1.91 billion fine; conditional periodic penalties are not accrued."
+        }
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-addictive-design-2026-preliminary",
+      "previousHash": null,
+      "record": {
+        "label": {
+          "zh": "成瘾性设计初步认定",
+          "en": "Addictive-design preliminary findings"
+        },
+        "description": {
+          "zh": "同一成瘾设计议题的初步认定，非新增处罚。",
+          "en": "Preliminary findings on the same addictive-design workstream, not a separate penalty."
+        }
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-minor-account-preliminary-2026-event",
+      "previousHash": null,
+      "record": {
+        "label": {
+          "zh": "TikTok 未成年人账户设置初步认定",
+          "en": "TikTok minor-account preliminary findings"
+        },
+        "description": {
+          "zh": "单列议题，未产生独立罚款；不能作为成瘾性设计罚款的同案事件。",
+          "en": "Separate workstream, no fine; do not treat as an event in the addictive-design fine case."
+        }
+      }
+    },
+    {
+      "collection": "events",
+      "id": "dsa-tiktok-formal-opening-2024-event",
+      "previousHash": null,
+      "record": {
+        "label": {
+          "zh": "TikTok 多议题正式程序启动",
+          "en": "TikTok multi-workstream proceedings opened"
+        },
+        "description": {
+          "zh": "共同程序启动事件，非单独罚款，不自动归并各议题。",
+          "en": "Shared opening, not a separate fine; do not collapse its workstreams."
+        }
+      }
+    },
+    {
+      "collection": "remedies",
+      "id": "dsa-aliexpress-2026-action-plan-remedy",
+      "previousHash": null,
+      "record": {
+        "label": {
+          "zh": "行动计划获接受，2027-09-04 前实施",
+          "en": "Action plan accepted; implementation due 2027-09-04"
+        }
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-aliexpress-2026-evidence",
+      "previousHash": "c4b1f66ebea604389993d64f33549abce517531001db23ed8826c00eb5d04eb5",
+      "record": {
+        "title": {
+          "zh": "欧委会：对 AliExpress 处以 €550m DSA 罚款",
+          "en": "Commission fines AliExpress €550 million under the DSA"
+        },
+        "excerpt": {
+          "zh": "事实摘要（非引语）：官方公告记载决定主体、决定日期和 €550m 罚款金额。",
+          "en": "Factual summary (not a quotation): The official announcement records the decision subject, decision date and €550 million fine."
+        }
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-aliexpress-remedy-2026-12-16-evidence",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "欧委会：接受 AliExpress 行动计划",
+          "en": "Commission: AliExpress action plan accepted"
+        },
+        "excerpt": {
+          "zh": "事实摘要（非引语）：行动计划获接受，2027 年 9 月 4 日实施期限；不是已完成或新增罚款。",
+          "en": "Factual summary (not a quotation): The action plan was accepted with an implementation deadline of 4 September 2027; no completed remediation or additional fine is established."
+        }
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-addictive-design-2026-evidence-decision",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "欧委会：TikTok 成瘾性设计决定 IP/26/2854",
+          "en": "Commission: TikTok addictive-design decision IP/26/2854"
+        },
+        "excerpt": {
+          "zh": "事实摘要（非引语）：欧委会就第 34、35 条作出 19.1 亿欧元罚款决定；2027 年 5 月底提交行动计划。未核支付、上诉及全文。",
+          "en": "Factual summary (not a quotation): Commission fined TikTok EUR 1.91 billion under Articles 34 and 35; action plan due by end-May 2027. Payment, appeal and full decision text unverified."
+        }
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-addictive-design-2026-evidence-preliminary",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "欧委会：成瘾性设计初步认定",
+          "en": "Commission: preliminary findings on addictive design"
+        },
+        "excerpt": {
+          "zh": "事实摘要（非引语）：初步认定不预断最终结果。",
+          "en": "Factual summary (not a quotation): Preliminary findings did not prejudge final outcome."
+        }
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-minor-account-preliminary-2026-evidence",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "欧委会：未成年人账户安全初步认定",
+          "en": "Commission: preliminary findings on minor-account safety"
+        },
+        "excerpt": {
+          "zh": "事实摘要（非引语）：另一个未成年人账户设置议题，不是 12 月成瘾性设计罚款。",
+          "en": "Factual summary (not a quotation): Separate minor-account workstream, not the December addictive-design fine."
+        }
+      }
+    },
+    {
+      "collection": "evidence",
+      "id": "dsa-tiktok-formal-opening-2024-evidence",
+      "previousHash": null,
+      "record": {
+        "title": {
+          "zh": "欧委会：正式程序启动",
+          "en": "Commission: formal proceedings opening"
+        },
+        "excerpt": {
+          "zh": "事实摘要（非引语）：多项义务的共同启动程序。保留原来源事件标识，不将其视为另一笔罚款。",
+          "en": "Factual summary (not a quotation): Multi-workstream opening. Preserve the upstream opaque event identity, with no additional fine."
+        }
+      }
+    }
+  ]
+}
