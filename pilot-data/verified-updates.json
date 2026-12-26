@@ -6,7 +6,9 @@
     "dsaAdRepositoriesUpdate": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-on-advertising-repositories-under-digital-services-act",
     "dmaSearch": "https://eur-lex.europa.eu/eli/C/2026/4985/oj/eng",
     "dmaPlay": "https://op.europa.eu/en/publication-detail/-/publication/fca3966d-ce79-11f1-9458-01aa75ed71a1/language-en",
-    "dmaSpecification": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026DMA100209"
+    "dmaSpecification": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026DMA100209",
+    "aiQmsHarmonisedStandardDecision": "https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng",
+    "aiQmsHarmonisedStandardExplanation": "https://digital-strategy.ec.europa.eu/en/library/first-harmonised-standard-supporting-ai-act-published-official-journal"
   },
   "aiAct": [
     {
@@ -127,6 +129,95 @@
             "zh": "公告称相关指南草案开放反馈至 2027-01-08。",
             "en": "The notice says the draft guidelines are open for feedback until 8 January 2027."
           }
+        }
+      ]
+    },
+    {
+      "id": "ai-act-qms-harmonised-standard-2026-2274",
+      "recordKind": "timeline",
+      "sourceIds": [
+        "ai-act"
+      ],
+      "authorityId": "ec",
+      "country": "EU",
+      "countryCode": "EU",
+      "entityId": "ai-act-high-risk-qms",
+      "title": {
+        "zh": "AI Act：高风险 AI 质量管理体系首个协调标准 EN 18286:2026",
+        "en": "AI Act: first harmonised high-risk AI quality management standard EN 18286:2026"
+      },
+      "officialReference": "(EU) 2026/2274",
+      "status": "in_force",
+      "legalBasisIds": [
+        "ai-act-art-17-40-qms"
+      ],
+      "rawRecordId": "32026D2274",
+      "rawPath": "pilot-data/verified-updates.json",
+      "verifiedAt": "2026-12-26",
+      "summary": {
+        "zh": "欧委会于2026年10月12日通过实施决定，10月14日在欧盟官方公报发布并同日生效。符合 EN 18286:2026 的部分可就该标准覆盖的 AI Act 第17条质量管理要求获得符合性推定。这不是全部高风险AI义务开始适用的日期，不是执法认定、罚款或强制认证。",
+        "en": "The Commission adopted the implementing decision on 12 October 2026. It was published in the Official Journal and entered into force on 14 October. Conformity with EN 18286:2026 gives a presumption only for the Article 17 quality-management requirements covered by the standard. This is neither the general high-risk AI applicability date nor an enforcement finding, fine or mandatory certification."
+      },
+      "events": [
+        {
+          "id": "ai-act-qms-harmonised-standard-2026-2274-adopted",
+          "date": "2026-10-12",
+          "kind": "review",
+          "label": {
+            "zh": "实施决定通过",
+            "en": "Implementing decision adopted"
+          },
+          "description": {
+            "zh": "欧委会通过实施决定（EU）2026/2274；此时不将其标为已在官方公报发布。",
+            "en": "The Commission adopted Implementing Decision (EU) 2026/2274; this is not its Official Journal publication date."
+          }
+        },
+        {
+          "id": "ai-act-qms-harmonised-standard-2026-2274-published-in-force",
+          "date": "2026-10-14",
+          "kind": "review",
+          "label": {
+            "zh": "官方公报刊载与生效",
+            "en": "Official Journal publication and entry into force"
+          },
+          "description": {
+            "zh": "决定第1条发布标准引用；第2条规定公报发表当日生效。只就标准覆盖的质量管理要求形成符合性推定。",
+            "en": "Article 1 publishes the standard reference; Article 2 makes the decision effective on publication. The presumption concerns only the QMS requirements covered by the standard."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ai-act-qms-harmonised-standard-2026-2274-oj",
+          "title": {
+            "zh": "实施决定（EU）2026/2274 官方公报",
+            "en": "Implementing Decision (EU) 2026/2274 in the Official Journal"
+          },
+          "publisher": "European Commission / Publications Office",
+          "url": "https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng",
+          "publishedDate": "2026-10-14",
+          "pageOrParagraph": "OJ L 2026/2274; Articles 1–2, Annex; recital 6",
+          "excerpt": {
+            "zh": "官方公报刊载 EN 18286:2026 的引用，决定在公报刊载当日生效。",
+            "en": "The Official Journal lists the EN 18286:2026 reference and the decision takes effect on publication."
+          },
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "id": "ai-act-qms-harmonised-standard-2026-2274-commission",
+          "title": {
+            "zh": "欧委会：AI Act 首个协调标准的解释",
+            "en": "Commission: first harmonised standard supporting the AI Act"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/library/first-harmonised-standard-supporting-ai-act-published-official-journal",
+          "publishedDate": "2026-10-19",
+          "pageOrParagraph": "Commission explanatory notice, scope of Article 17",
+          "excerpt": {
+            "zh": "欧委会解释该标准对应第17条质量管理要求，可与已有体系整合；不扩展至标准未覆盖义务。",
+            "en": "The Commission explains that the standard addresses Article 17 quality management and works with existing systems; the presumption does not cover unrelated requirements."
+          },
+          "verifiedAt": "2026-12-26"
         }
       ]
     }

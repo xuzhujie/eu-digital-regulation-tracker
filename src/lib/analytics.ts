@@ -1,4 +1,4 @@
-import type { CaseRecord, FilterState, FilteredView, Metrics, Snapshot } from '../types'
+import type { CaseRecord, ProcedureRecord, FilterState, FilteredView, Metrics, Snapshot } from '../types'
 
 export const DEFAULT_FILTERS: FilterState = {
   language: 'zh',
@@ -57,20 +57,20 @@ export function formatMoney(minorUnits: number | null, currency = 'EUR') {
   return `${currency} ${new Intl.NumberFormat('en-US').format(majorUnits)}`
 }
 
-export function caseRegulations(item: CaseRecord, snapshot: Snapshot) {
-  return item.legalBasisIds.map((id) => snapshot.legalBases.find((basis) => basis.id === id)?.family).filter(Boolean) as string[]
+export function caseRegulations(item: CaseRecord | ProcedureRecord, snapshot: Snapshot) {
+  return [...new Set(item.legalBasisIds.map((id) => snapshot.legalBases.find((basis) => basis.id === id)?.family).filter(Boolean))] as string[]
 }
 
-function itemText(item: CaseRecord, snapshot: Snapshot) {
+function itemText(item: CaseRecord | ProcedureRecord, snapshot: Snapshot) {
   const entity = snapshot.entities.find((candidate) => candidate.id === item.entityId)
   const authority = snapshot.authorities.find((candidate) => candidate.id === item.authorityId)
   const basis = caseRegulations(item, snapshot).join(' ')
   const translated = snapshot.translations?.records ?? {}
-  const translatedCase = translated.cases?.[item.id] ?? {}
-  const translatedEntity = translated.entities?.[item.entityId] ?? {}
+  const translatedCase = translated[item.recordKind === 'case' ? 'cases' : 'procedures']?.[item.id] ?? {}
+  const translatedEntity = translated.entities?.[item.entityId ?? ""] ?? {}
   const translatedAuthority = translated.authorities?.[item.authorityId] ?? {}
   const translatedBases = item.legalBasisIds.flatMap((id) => Object.values(translated.legalBases?.[id] ?? {}).map((value) => value?.en ?? value?.zh ?? ''))
-  return [item.title, item.officialReference, item.rawRecordId, item.summary, item.product, entity?.legalName, entity?.brand, ...(entity?.aliases ?? []), authority?.name, basis, translatedCase.title?.en, translatedCase.title?.zh, translatedCase.summary?.en, translatedCase.summary?.zh, translatedEntity.brand?.en, translatedEntity.brand?.zh, translatedAuthority.name?.en, translatedAuthority.name?.zh, ...translatedBases].filter(Boolean).join(' ').toLowerCase()
+  return [item.title, item.officialReference, item.rawRecordId, item.summary, (item.recordKind === 'case' ? item.product : undefined), entity?.legalName, entity?.brand, ...(entity?.aliases ?? []), authority?.name, basis, translatedCase.title?.en, translatedCase.title?.zh, translatedCase.summary?.en, translatedCase.summary?.zh, translatedEntity.brand?.en, translatedEntity.brand?.zh, translatedAuthority.name?.en, translatedAuthority.name?.zh, ...translatedBases].filter(Boolean).join(' ').toLowerCase()
 }
 
 function commonMatch(item: any, snapshot: Snapshot, filters: FilterState, date: string) {
@@ -88,10 +88,10 @@ function commonMatch(item: any, snapshot: Snapshot, filters: FilterState, date: 
   if (filters.year !== 'all' && !date.startsWith(filters.year)) return false
   if (filters.subject !== 'all') {
     const entity = snapshot.entities.find((candidate) => candidate.id === item.entityId)
-    const translatedCase = snapshot.translations?.records?.cases?.[item.id] ?? {}
+    const translatedCase = snapshot.translations?.records?.[item.recordKind === 'case' ? 'cases' : 'procedures']?.[item.id] ?? {}
     const translatedEntity = snapshot.translations?.records?.entities?.[item.entityId] ?? {}
     const subject = [entity?.legalName, entity?.brand, ...(entity?.aliases ?? []), item.product, item.title, translatedCase.title?.en, translatedCase.title?.zh, translatedEntity.brand?.en, translatedEntity.brand?.zh].filter(Boolean).join(' ').toLowerCase()
-    if (!subject.includes(filters.subject.toLowerCase())) return false
+    if (item.entityId !== filters.subject && !subject.includes(filters.subject.toLowerCase())) return false
   }
   if (filters.query && !itemText(item, snapshot).includes(filters.query.toLowerCase())) return false
   return true

@@ -35,3 +35,30 @@ Alphabet + DMA 筛选必须得到 2 个执法案件、1 条监管动态、2 笔�
 第二次导入必须为零增量，AI Act、DSA、AliExpress 的筛选与导出回归必须继续通过。
 
 口径复核后，DMA.100193 / DMA.100075 计为 2 个执法案件；DMA.100209 保留为 1 条监管动态/程序记录。三条官方记录都必须出现在统一快照和筛选导出中，但 DMA.100209 不进入“案件”数字，也不产生罚款。
+
+## Regulatory milestones and non-enforcement statistics
+
+The reviewed public AI Act QMS record `ai-act-qms-harmonised-standard-2026-2274` is a
+regulatory timeline, not a company enforcement case. [Implementing Decision (EU)
+2026/2274](https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng) was adopted on
+2026-10-12 and published/entered into force on 2026-10-14 (Articles 1–2 and Annex).
+The [Commission's explanation](https://digital-strategy.ec.europa.eu/en/library/first-harmonised-standard-supporting-ai-act-published-official-journal)
+is dated 2026-10-19 and limits the conformity presumption to Article 17 QMS
+requirements covered by EN 18286:2026. No standard text is redistributed and no
+general high-risk AI applicability date is inferred.
+
+The public import fails closed on case/procedure identity collisions, non-case
+penalties, or timeline/statistic/register events masquerading as investigations or
+decisions. Synthetic regression checks run both the import-check and UI analytics:
+a cumulative 28-investigation aggregate is not 28 fines; an AI Act complaint
+reference number is an acknowledgment, not formal proceedings; initial and
+adjusted penalties are not summed; a case tagged under two laws remains one
+case. Those synthetic examples never enter the public snapshot. The Events view
+displays all reviewed events, while the overview remains a six-item preview.
+
+The candidate adds one procedure with two dated regulatory milestones; existing
+case, decision, fine, remedy and recall layers must be identical to the prior
+public snapshot. Run `npm run pilot:import` twice, `npm run pilot:check`,
+`VITE_BASE_PATH=/eu-digital-regulation-tracker/ npm run build`, then
+`VITE_BASE_PATH=/eu-digital-regulation-tracker/ node scripts/public-artifact-check.mjs`
+and `node --test scripts/public-artifact-check.test.mjs` on Node 24 before release.

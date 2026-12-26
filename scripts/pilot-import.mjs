@@ -2,6 +2,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { applyReviewedDsaDelta } from './lib/reviewed-dsa-delta.mjs'
+import { assertRegulatoryBoundary } from './lib/regulatory-boundary.mjs'
 
 const ROOT = process.cwd()
 const DATA = path.join(ROOT, 'pilot-data')
@@ -161,10 +162,10 @@ function sourceRows(updates) {
       license: 'No local project content copied; official-source facts and own summaries only',
       updateMethod: 'Reviewed official Commission page fixture; no automatic refresh is enabled in v1',
       status: 'limited',
-      scope: 'Article 5 application and implementation milestones',
+      scope: 'Article 5 application, implementation milestones, and Articles 17/40 harmonised QMS reference',
       coverageClass: '有监管依据但暂无核实案件',
-      lastSuccessfulAt: AS_OF,
-      fetchedAt: AS_OF,
+      lastSuccessfulAt: updates.aiAct.map(item => item.verifiedAt).sort().at(-1) || AS_OF,
+      fetchedAt: updates.aiAct.map(item => item.verifiedAt).sort().at(-1) || AS_OF,
       recordCount: updates.aiAct.length,
       loadedRecordCount: updates.aiAct.length,
       caseCount: 0,
@@ -280,7 +281,7 @@ function buildSnapshot(previous) {
       meta: {
         snapshotId: `public-pilot-${snapshotHash}`,
         generatedAt: new Date().toISOString(),
-        dataAsOf: AS_OF,
+        dataAsOf: [AS_OF, ...combined.evidence.map(item => item.verifiedAt).filter(Boolean)].sort().at(-1),
         coverageCountries: new Set([...combined.cases, ...combined.procedures].map((item) => item.countryCode).filter(Boolean)).size,
         coverageStartYear: Math.min(...years),
         importStatus: 'success',
@@ -302,6 +303,7 @@ const built = buildSnapshot(previous)
 const reviewedDsaBytes = fs.readFileSync(path.join(DATA, 'reviewed-dsa-delta-2026-12-25.json'))
 built.snapshot = applyReviewedDsaDelta(built.snapshot, reviewedDsaBytes, previous)
 built.sources = built.snapshot.sources
+assertRegulatoryBoundary(built.snapshot)
 const diff = diffCollections(previous, built.snapshot)
 writeJson(SNAPSHOT_PATH, built.snapshot)
 const report = {

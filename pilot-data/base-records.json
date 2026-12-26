@@ -53,6 +53,15 @@
       "legalName": "Alphabet Inc.",
       "brand": "Alphabet",
       "aliases": ["Google", "Google Search", "Google Play"]
+    },
+    {
+      "id": "ai-act-high-risk-qms",
+      "legalName": "High-risk AI system providers",
+      "brand": "AI Act high-risk QMS",
+      "aliases": [
+        "EN 18286:2026",
+        "quality management system"
+      ]
     }
   ],
   "legalBases": [
@@ -119,6 +128,14 @@
       "provision": "Regulation (EU) 2022/1925, Article 6(11) (online search data access)",
       "jurisdiction": "EU",
       "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/1925/oj"
+    },
+    {
+      "id": "ai-act-art-17-40-qms",
+      "label": "AI Act Articles 17 and 40",
+      "family": "AI Act",
+      "provision": "Regulation (EU) 2024/1689, Articles 17 and 40; EN 18286:2026",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
     }
   ],
   "cases": [

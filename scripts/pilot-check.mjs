@@ -2,10 +2,14 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { applyReviewedDsaDelta } from './lib/reviewed-dsa-delta.mjs'
+import { assertRegulatoryBoundary } from './lib/regulatory-boundary.mjs'
+import { verifyRegulatoryMetrics } from './lib/regulatory-metrics-check.mjs'
 import { buildMetrics, exportFiltered, filterSnapshot } from './lib/analytics.mjs'
 
 const root = process.cwd()
 const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'public/data/current-snapshot.json'), 'utf8'))
+assertRegulatoryBoundary(snapshot)
+const regulatoryBoundary = verifyRegulatoryMetrics(snapshot)
 const report = JSON.parse(fs.readFileSync(path.join(root, 'pilot-data/last-run.json'), 'utf8'))
 const base = JSON.parse(fs.readFileSync(path.join(root, 'pilot-data/base-records.json'), 'utf8'))
 
@@ -181,5 +185,6 @@ console.log(JSON.stringify({
     exportProcedures: dmaExport.procedures.length,
   },
   aiActEvents: aiEvents.length,
+  regulatoryBoundary,
   excludedLayers: 'pass',
 }, null, 2))

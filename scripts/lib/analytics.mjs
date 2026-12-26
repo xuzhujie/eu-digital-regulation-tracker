@@ -44,7 +44,7 @@ function caseSearchText(item, snapshot) {
   const authority = snapshot.authorities.find((candidate) => candidate.id === item.authorityId)
   const legalBases = item.legalBasisIds.map((id) => snapshot.legalBases.find((candidate) => candidate.id === id)).filter(Boolean)
   const translated = snapshot.translations?.records ?? {}
-  const translatedCase = translated.cases?.[item.id] ?? {}
+  const translatedCase = translated[item.recordKind === 'case' ? 'cases' : 'procedures']?.[item.id] ?? {}
   const translatedEntity = translated.entities?.[item.entityId] ?? {}
   const translatedAuthority = translated.authorities?.[item.authorityId] ?? {}
   const translatedBases = item.legalBasisIds.flatMap((id) => Object.values(translated.legalBases?.[id] ?? {}).flatMap((value) => [value?.en, value?.zh]))
@@ -66,10 +66,10 @@ function matchesCommon(item, snapshot, filters, date = item.decisionDate ?? item
   if (filters.country !== 'all' && item.countryCode !== filters.country) return false
   if (filters.subject !== 'all') {
     const entity = snapshot.entities.find((candidate) => candidate.id === item.entityId)
-    const translatedCase = snapshot.translations?.records?.cases?.[item.id] ?? {}
+    const translatedCase = snapshot.translations?.records?.[item.recordKind === 'case' ? 'cases' : 'procedures']?.[item.id] ?? {}
     const translatedEntity = snapshot.translations?.records?.entities?.[item.entityId] ?? {}
     const subject = [entity?.legalName, entity?.brand, ...(entity?.aliases ?? []), item.product, item.title, translatedCase.title?.en, translatedCase.title?.zh, translatedEntity.brand?.en, translatedEntity.brand?.zh].filter(Boolean).join(' ').toLowerCase()
-    if (!subject.includes(filters.subject.toLowerCase())) return false
+    if (item.entityId !== filters.subject && !subject.includes(filters.subject.toLowerCase())) return false
   }
   if (filters.status !== 'all' && item.status !== filters.status) return false
   if (filters.year !== 'all' && !date.startsWith(filters.year)) return false

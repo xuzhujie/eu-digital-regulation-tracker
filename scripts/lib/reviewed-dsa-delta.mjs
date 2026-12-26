@@ -28,7 +28,7 @@ export function applyReviewedDsaDelta(snapshot,bytes,previous=null){
  const {meta:_,...content}=s;
  const hash=H(content).slice(0,16),snapshotId='public-dsa-review-'+hash;
  const prev=previous?.meta;
- s.meta={...s.meta,dataAsOf:d.dataAsOf,importStatus:'partial',snapshotId,snapshotHash:hash};
+ s.meta={...s.meta,dataAsOf:[s.meta.dataAsOf,d.dataAsOf].sort().at(-1),importStatus:'partial',snapshotId,snapshotHash:hash};
  if(prev?.snapshotId===snapshotId){if(prev.previousSnapshotId)s.meta.previousSnapshotId=prev.previousSnapshotId;else delete s.meta.previousSnapshotId;}
  else if(prev?.snapshotId)s.meta.previousSnapshotId=prev.snapshotId;
  return s;
