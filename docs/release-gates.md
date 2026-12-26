@@ -62,3 +62,47 @@ public snapshot. Run `npm run pilot:import` twice, `npm run pilot:check`,
 `VITE_BASE_PATH=/eu-digital-regulation-tracker/ npm run build`, then
 `VITE_BASE_PATH=/eu-digital-regulation-tracker/ node scripts/public-artifact-check.mjs`
 and `node --test scripts/public-artifact-check.test.mjs` on Node 24 before release.
+
+## Reviewed single-point DSA intake (26 December 2026)
+The input fixture `pilot-data/reviewed-dsa-intake-2026-12-26.json` contains only
+a selected stable-ID/date/kind/URL crosswalk from the public DSA single-point
+repository at `be1599dfa5ac98b5de252925d1b4aafdcc9ab9d9`, plus independently
+verified official facts and newly authored summaries. No raw registry,
+review log, owner/internal control content or private workbooks are in the
+build; no upstream licence to copy its narrative is assumed. The DMA public
+snapshot `f848343e942efd0f48960ee45a4c1900049b7d2d` had two July press-feed items
+about the already-imported Google decisions, so no speculative DMA increment.
+
+For independent intake verification only, run
+`node scripts/verify-reviewed-dsa-upstream.mjs REGISTRY_JSON UPDATES_JSON`
+against the exact public pinned upstream files. Their SHA256, selected IDs,
+dates, kinds, URLs and recorded correction must match. A changed upstream file
+requires fresh editorial review; no source fetch or candidate auto-publication
+is introduced into Pages. The normal pilot import applies the reviewed adapter
+after the prior immutable DSA delta, and proves single Temu import, replay,
+full three-matter import and identical sequential-versus-batch output.
+
+Three reviewed matters:
+- Temu Article 34 risk assessment: [IP/26/1178](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1178/IP_26_1178_EN.pdf),
+  €200m imposed **28 May 2026**; [26 October action plan](https://digital-strategy.ec.europa.eu/en/news/commission-accepts-temus-action-plan-remedy-breach-digital-services-act)
+  is the remedy, not a second fine. The upstream `ec-temu-2024-fine` decision date
+  was wrongly 26 October; the official date prevails. Separate 17 November
+  Article 35 mitigation preliminary findings are held for a distinct workstream,
+  not merged or treated as a penalty. The broader 31 October 2024 formal opening
+  is an explicitly scope-limited event within the selected Article 34 timeline.
+- Booking.com: [IP/26/2223](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2223/IP_26_2223_EN.pdf),
+  21 October 2026 formal proceeding, potential Articles 34/35 and 26(1);
+  three investigation topics are one proceeding, not three cases, no final fine.
+- Meta: [24 October 2025 preliminary findings](https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital)
+  and [IP/26/2616, 30 November 2026](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2616/IP_26_2616_EN.pdf)
+  binding commitments concerning notice and action, design and complaint
+  handling (Articles 16(1),25(1),20(3)). The two reported closing decisions
+  are not expanded into unidentified new cases; other investigations continue.
+  There is no fine and no assertion of final infringement. Press release IDs
+  are evidence IDs, not official legal case references.
+
+The gate expects old DSA €2.58bn (3 cases), Temu-only €2.78bn (4 cases), full
+same amount with two non-fine proceedings, 2026 case cohort €2.66bn (3 cases),
+and zero added/modified/removed on replay. Existing records and prior GDPR/
+private-source barriers remain. Actual UI and import analytics, source drift
+canaries, public artefact allowlist and bilingual Chrome detail/export are tested.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import { applyReviewedDsaDelta } from './lib/reviewed-dsa-delta.mjs'
+import { applyReviewedDsaIntake } from './lib/reviewed-dsa-intake.mjs'
 import { assertRegulatoryBoundary } from './lib/regulatory-boundary.mjs'
 import { verifyRegulatoryMetrics } from './lib/regulatory-metrics-check.mjs'
 import { buildMetrics, exportFiltered, filterSnapshot } from './lib/analytics.mjs'
@@ -65,18 +65,21 @@ const dsaExport = JSON.parse(exportFiltered(snapshot, {
   view: 'cases',
   caseId: '',
 }))
-assert.equal(dsa2026.cases.length, 2)
-assert.equal(buildMetrics(dsa2026, snapshot).finesDecided, 246000000000)
+assert.equal(dsa2026.cases.length, 3)
+assert.equal(buildMetrics(dsa2026, snapshot).finesDecided, 266000000000)
 assert.equal(snapshot.penalties.filter(p => p.caseId === 'dsa-tiktok-addictive-design-2026').length, 1)
 assert.equal(snapshot.penalties.find(p => p.caseId === 'dsa-tiktok-addictive-design-2026').amount.minorUnits, 191000000000)
 assert.ok(snapshot.procedures.some(p => p.id === 'dsa-tiktok-minor-account-preliminary-2026'))
 assert.ok(snapshot.procedures.some(p => p.id === 'dsa-tiktok-formal-opening-2024'))
 assert.ok(!snapshot.penalties.some(p => /minor-account|formal-opening/.test(p.caseId)))
 assert.equal(snapshot.events.filter(e => e.caseId === 'dsa-aliexpress-2026' && e.kind === 'remedy').length, 1)
-const delta = fs.readFileSync(path.join(root, 'pilot-data/reviewed-dsa-delta-2026-12-25.json'))
-assert.deepEqual(applyReviewedDsaDelta(snapshot,delta,snapshot),snapshot)
-assert.throws(()=>applyReviewedDsaDelta(snapshot,Buffer.concat([delta,Buffer.from(' ')])),/hash mismatch/)
-const changed = structuredClone(snapshot);changed.cases.find(x=>x.id==='dsa-aliexpress-2026').title='synthetic conflict';assert.throws(()=>applyReviewedDsaDelta(changed,delta),/row precondition/)
+assert.equal(report.stage.priorDsaReplayVerified,true)
+assert.equal(report.stage.intakeStages.status,'pass')
+const intakeBytes=fs.readFileSync(path.join(root,'pilot-data/reviewed-dsa-intake-2026-12-26.json'))
+assert.deepEqual(applyReviewedDsaIntake(snapshot,intakeBytes,snapshot),snapshot)
+assert.throws(()=>applyReviewedDsaIntake(snapshot,Buffer.concat([intakeBytes,Buffer.from(' ')])),/hash mismatch/)
+const changed=structuredClone(snapshot);changed.cases.find(x=>x.id==='dsa-temu-art34-risk-assessment-2026').title='synthetic conflict'
+assert.throws(()=>applyReviewedDsaIntake(changed,intakeBytes),/row conflict/)
 assert.equal(dsaAliExpress.cases.length, 1, 'dashboard filter must show one AliExpress case')
 assert.equal(dsaExport.cases.length, 1, 'download must show the same one AliExpress case')
 assert.equal(dsaExport.events.filter((item) => item.id === 'dsa-aliexpress-2026-decision').length, 1, 'download must contain the decision event once')
@@ -186,5 +189,6 @@ console.log(JSON.stringify({
   },
   aiActEvents: aiEvents.length,
   regulatoryBoundary,
+  reviewedIntake: report.stage.intakeStages,
   excludedLayers: 'pass',
 }, null, 2))

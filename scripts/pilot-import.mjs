@@ -1,7 +1,10 @@
 import crypto from 'node:crypto'
+import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { applyReviewedDsaDelta } from './lib/reviewed-dsa-delta.mjs'
+import { applyReviewedDsaIntake } from './lib/reviewed-dsa-intake.mjs'
+import { verifyIntakeStages } from './lib/dsa-intake-check.mjs'
 import { assertRegulatoryBoundary } from './lib/regulatory-boundary.mjs'
 
 const ROOT = process.cwd()
@@ -301,7 +304,14 @@ function buildSnapshot(previous) {
 const previous = fs.existsSync(SNAPSHOT_PATH) ? JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8')) : null
 const built = buildSnapshot(previous)
 const reviewedDsaBytes = fs.readFileSync(path.join(DATA, 'reviewed-dsa-delta-2026-12-25.json'))
-built.snapshot = applyReviewedDsaDelta(built.snapshot, reviewedDsaBytes, previous)
+const oldStage = applyReviewedDsaDelta(built.snapshot, reviewedDsaBytes, previous)
+assert.deepEqual(applyReviewedDsaDelta(oldStage, reviewedDsaBytes, oldStage),oldStage)
+assert.throws(()=>applyReviewedDsaDelta(oldStage,Buffer.concat([reviewedDsaBytes,Buffer.from(' ')])),/hash mismatch/)
+const syntheticConflict=structuredClone(oldStage);syntheticConflict.cases.find(x=>x.id==='dsa-aliexpress-2026').title='synthetic conflict'
+assert.throws(()=>applyReviewedDsaDelta(syntheticConflict,reviewedDsaBytes),/row precondition/)
+const intakeBytes=fs.readFileSync(path.join(DATA,'reviewed-dsa-intake-2026-12-26.json'))
+built.snapshot = applyReviewedDsaIntake(oldStage,intakeBytes,previous)
+const intakeStages = verifyIntakeStages(oldStage,built.snapshot,intakeBytes)
 built.sources = built.snapshot.sources
 assertRegulatoryBoundary(built.snapshot)
 const diff = diffCollections(previous, built.snapshot)
@@ -322,6 +332,8 @@ const report = {
     reason: source.note,
   })),
   stage: {
+    priorDsaReplayVerified: true,
+    intakeStages,
     aiVerifiedUpdates: built.updates.aiAct.length,
     dsaVerifiedUpdates: built.updates.dsa.length,
     dmaVerifiedUpdates: built.updates.dma.length,

@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "upstream": {
+    "repository": "https://github.com/xuzhujie/dsa-enforcement-tracker",
+    "commit": "be1599dfa5ac98b5de252925d1b4aafdcc9ab9d9",
+    "registrySha256": "fcf90430360191f3d9d1c2ea23d3e3bb29a754a281769955d498542fa7a8fa62",
+    "updatesSha256": "f9a528bd5acd86e1f448c52d30d69a702aee3d662e0a8bb68ba36f958cc1576a"
+  },
+  "entities": [
+    {
+      "id": "temu",
+      "legalName": "Whaleco Technology Limited",
+      "brand": "Temu",
+      "aliases": []
+    },
+    {
+      "id": "bookingcom",
+      "legalName": "Booking.com B.V.",
+      "brand": "Booking.com",
+      "aliases": []
+    },
+    {
+      "id": "meta-platforms",
+      "legalName": "Meta Platforms Ireland Limited",
+      "brand": "Meta",
+      "aliases": [
+        "Facebook",
+        "Instagram"
+      ]
+    }
+  ],
+  "legalBases": [
+    {
+      "id": "dsa-art-34-temu-risk-assessment",
+      "label": "Digital Services Act",
+      "family": "DSA",
+      "provision": "Article 34 (systemic risk assessment)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    },
+    {
+      "id": "dsa-art-26-1-booking-ads",
+      "label": "Digital Services Act",
+      "family": "DSA",
+      "provision": "Article 26(1) (advertising transparency)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    },
+    {
+      "id": "dsa-art-16-25-20-meta-complaints",
+      "label": "Digital Services Act",
+      "family": "DSA",
+      "provision": "Articles 16(1), 25(1), 20(3) (notice and action; interface design; complaints)",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    }
+  ],
+  "matters": [
+    {
+      "id": "dsa-temu-art34-risk-assessment-2026",
+      "rawRecordId": "ec-temu-2024:art34-illegal-products-risk-assessment",
+      "entityId": "temu",
+      "recordKind": "case",
+      "status": "remedy",
+      "legalBasisIds": [
+        "dsa-art-34-temu-risk-assessment"
+      ],
+      "title": {
+        "zh": "Temu：非法商品系统性风险评估罚款",
+        "en": "Temu: systemic risk assessment fine for illegal goods"
+      },
+      "summary": {
+        "zh": "仅跟踪第34条风险评估工作流：2026年5月28日2亿欧元罚款；10月26日行动计划获接受。11月另项风险缓解初步认定不并入本罚款。",
+        "en": "Only the Article 34 risk-assessment workstream: €200 million imposed 28 May 2026; action plan accepted 26 October. The separate November risk-mitigation preliminary findings are not counted in this fine."
+      },
+      "events": [
+        {
+          "id": "dsa-temu-art34-risk-assessment-2026-opening",
+          "date": "2024-10-31",
+          "kind": "procedure",
+          "label": {
+            "zh": "正式程序启动（相关范围）",
+            "en": "Formal proceedings opened (relevant scope)"
+          },
+          "description": {
+            "zh": "整体调查包含多项议题；此处仅关联后来被处罚的风险评估部分。",
+            "en": "The broader opening had multiple concerns; this link covers only the risk-assessment portion later fined."
+          },
+          "evidenceIds": [
+            "dsa-temu-art34-risk-assessment-2026-open-evidence"
+          ]
+        },
+        {
+          "id": "dsa-temu-art34-risk-assessment-2026-decision",
+          "date": "2026-05-28",
+          "kind": "decision",
+          "label": {
+            "zh": "2亿欧元罚款决定",
+            "en": "€200 million fine imposed"
+          },
+          "description": {
+            "zh": "不合规决定日期为5月28日，而非10月26日整改公告日期。",
+            "en": "The non-compliance decision is dated 28 May, not the 26 October remedy announcement."
+          },
+          "evidenceIds": [
+            "dsa-temu-art34-risk-assessment-2026-fine-evidence"
+          ]
+        },
+        {
+          "id": "dsa-temu-art34-risk-assessment-2026-remedy",
+          "date": "2026-10-26",
+          "kind": "remedy",
+          "label": {
+            "zh": "行动计划获接受",
+            "en": "Action plan accepted"
+          },
+          "description": {
+            "zh": "欧委会接受整改计划并继续跟进；不新增罚款或认定已缴付。",
+            "en": "The Commission accepted the plan; no second fine or payment confirmation."
+          },
+          "evidenceIds": [
+            "dsa-temu-art34-risk-assessment-2026-remedy-evidence"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dsa-temu-art34-risk-assessment-2026-open-evidence",
+          "title": {
+            "zh": "欧委会：启动Temu正式程序",
+            "en": "Commission opens formal proceedings against Temu"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-temu-under-digital-services-act",
+          "publishedDate": "2024-10-31",
+          "pageOrParagraph": "Official notice, investigation scope",
+          "excerpt": {
+            "zh": "正式程序范围广泛，包括违法商品风险；后续本罚款只对应风险评估。",
+            "en": "The opening includes illegal-product risk among several concerns; the later fine is limited to risk assessment."
+          },
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "id": "dsa-temu-art34-risk-assessment-2026-fine-evidence",
+          "title": {
+            "zh": "欧委会：Temu €2亿罚款",
+            "en": "Commission fines Temu €200 million"
+          },
+          "publisher": "European Commission",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1178/IP_26_1178_EN.pdf",
+          "publishedDate": "2026-05-28",
+          "pageOrParagraph": "IP/26/1178 pp.1–2 (press release, not case number)",
+          "excerpt": {
+            "zh": "欧委会认定未勤勉评估非法商品系统性风险，并于5月28日处以2亿欧元罚款。",
+            "en": "The Commission found inadequate systemic risk assessment of illegal goods and imposed €200 million on 28 May."
+          },
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "id": "dsa-temu-art34-risk-assessment-2026-remedy-evidence",
+          "title": {
+            "zh": "欧委会：接受Temu行动计划",
+            "en": "Commission accepts Temu action plan"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-temus-action-plan-remedy-breach-digital-services-act",
+          "publishedDate": "2026-10-26",
+          "pageOrParagraph": "Official notice, action plan and background",
+          "excerpt": {
+            "zh": "行动计划涵盖具体风险分析及指标；该公告没有新增罚款。",
+            "en": "Action plan concerns risk analysis and metrics; the notice records no additional fine."
+          },
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "id": "dsa-temu-art34-risk-assessment-2026-entity-evidence",
+          "title": {
+            "zh": "欧委会：指定大型平台的欧盟主要设立地",
+            "en": "Commission: designated platform EU main establishment"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses",
+          "pageOrParagraph": "Designated service entries, main establishment of provider",
+          "excerpt": {
+            "zh": "监管名单列出的主体：Whaleco Technology Limited；此处仅用于实体身份核验。",
+            "en": "The supervisory list names Whaleco Technology Limited; used only for entity identification."
+          },
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "officialReference": null,
+      "verifiedAt": "2026-12-26",
+      "decisionDate": "2026-05-28",
+      "publicationDate": "2026-05-28",
+      "fineMinorUnits": 20000000000,
+      "remedyEventId": "dsa-temu-art34-risk-assessment-2026-remedy"
+    },
+    {
+      "id": "dsa-bookingcom-scam-advertising-2026",
+      "rawRecordId": "ec-bookingcom-2026:scams-advertising",
+      "entityId": "bookingcom",
+      "recordKind": "procedure",
+      "status": "under_review",
+      "legalBasisIds": [
+        "dsa-art-34-35",
+        "dsa-art-26-1-booking-ads"
+      ],
+      "title": {
+        "zh": "Booking.com：欺诈房源、钓鱼及广告透明度正式调查",
+        "en": "Booking.com: formal inquiry on fraudulent listings, phishing and advertising"
+      },
+      "summary": {
+        "zh": "2026年10月21日启动一项正式程序，涉嫌第34、35及26(1)条义务；没有最终违法认定、罚款或已发生数据泄露结论。",
+        "en": "One formal proceeding opened 21 October 2026, concerning potential Articles 34, 35 and 26(1) breaches. No final finding, fine or established data breach."
+      },
+      "events": [
+        {
+          "id": "dsa-bookingcom-scam-advertising-2026-opening",
+          "date": "2026-10-21",
+          "kind": "procedure",
+          "label": {
+            "zh": "正式调查启动",
+            "en": "Formal inquiry opened"
+          },
+          "description": {
+            "zh": "同一公告的三项调查范围不另拆三件立案。",
+            "en": "The three inquiry topics in one announcement do not constitute three proceedings."
+          },
+          "evidenceIds": [
+            "dsa-bookingcom-scam-advertising-2026-evidence"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dsa-bookingcom-scam-advertising-2026-evidence",
+          "title": {
+            "zh": "欧委会：Booking.com正式调查",
+            "en": "Commission opens Booking.com formal proceedings"
+          },
+          "publisher": "European Commission",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2223/IP_26_2223_EN.pdf",
+          "publishedDate": "2026-10-21",
+          "pageOrParagraph": "IP/26/2223 pp.1–2 (press release, not case number)",
+          "excerpt": {
+            "zh": "调查关注虚假房源、利用预订及客人数据的钓鱼，以及付费排序广告标识。正式立案不预判结论。",
+            "en": "The inquiry concerns fraudulent listings, phishing using booking/guest data, and ad disclosure for paid rankings. Opening does not prejudge an outcome."
+          },
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "id": "dsa-bookingcom-scam-advertising-2026-entity-evidence",
+          "title": {
+            "zh": "欧委会：指定大型平台的欧盟主要设立地",
+            "en": "Commission: designated platform EU main establishment"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses",
+          "pageOrParagraph": "Designated service entries, main establishment of provider",
+          "excerpt": {
+            "zh": "监管名单列出的主体：Booking.com B.V.；此处仅用于实体身份核验。",
+            "en": "The supervisory list names Booking.com B.V.; used only for entity identification."
+          },
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "officialReference": null,
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "id": "dsa-meta-notice-complaints-commitments-2026",
+      "rawRecordId": "ec-meta-2024:notice-action-internal-complaints",
+      "entityId": "meta-platforms",
+      "recordKind": "procedure",
+      "status": "remedy",
+      "legalBasisIds": [
+        "dsa-art-16-25-20-meta-complaints"
+      ],
+      "title": {
+        "zh": "Meta：举报违法内容与审核申诉约束性承诺",
+        "en": "Meta: binding commitments for reporting illegal content and moderation appeals"
+      },
+      "summary": {
+        "zh": "2025年10月24日Meta专属初步认定；2026年11月30日欧委会使承诺具有约束力，要求四个月内落实。公告另称两项结案决定，未将其编号或其它调查混合计数；本承诺非罚款，也非全部程序终结或最终违法认定。",
+        "en": "Meta-specific preliminary findings dated 24 October 2025; binding commitments adopted 30 November 2026, to be implemented within four months. Two closing decisions were reported without treating them as extra identified cases; other workstreams continue. This is not a fine, general closure or final infringement finding."
+      },
+      "events": [
+        {
+          "id": "dsa-meta-notice-complaints-commitments-2026-preliminary",
+          "date": "2025-10-24",
+          "kind": "review",
+          "label": {
+            "zh": "Meta举报与申诉机制初步认定",
+            "en": "Preliminary findings: Meta reporting and appeals"
+          },
+          "description": {
+            "zh": "相关初步认定并不等于最终违法决定。",
+            "en": "Preliminary findings are not final infringement decisions."
+          },
+          "evidenceIds": [
+            "dsa-meta-notice-complaints-commitments-2026-preliminary-evidence"
+          ]
+        },
+        {
+          "id": "dsa-meta-notice-complaints-commitments-2026-commitments",
+          "date": "2026-11-30",
+          "kind": "decision",
+          "label": {
+            "zh": "约束性承诺获接受",
+            "en": "Binding commitments accepted"
+          },
+          "description": {
+            "zh": "要求四个月内落实；两项结案决定仅作公告说明，不能推定其他议题结案或新罚。",
+            "en": "Implementation within four months; two closing decisions are noted without assuming closure of unrelated issues or a fine."
+          },
+          "evidenceIds": [
+            "dsa-meta-notice-complaints-commitments-2026-commitments-evidence"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dsa-meta-notice-complaints-commitments-2026-preliminary-evidence",
+          "title": {
+            "zh": "欧委会：Meta相关初步结论",
+            "en": "Commission: Meta preliminary findings"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital",
+          "publishedDate": "2025-10-24",
+          "pageOrParagraph": "Official notice, separate Meta-specific findings",
+          "excerpt": {
+            "zh": "在Meta及TikTok同一公告中，Meta另涉及违法内容举报和内容审核申诉机制。",
+            "en": "In the joint notice, Meta additionally faced preliminary findings on notice-and-action and complaint mechanisms."
+          },
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "id": "dsa-meta-notice-complaints-commitments-2026-commitments-evidence",
+          "title": {
+            "zh": "欧委会：Meta承诺具有约束力",
+            "en": "Commission makes Meta commitments binding"
+          },
+          "publisher": "European Commission",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2616/IP_26_2616_EN.pdf",
+          "publishedDate": "2026-11-30",
+          "pageOrParagraph": "IP/26/2616 pp.1–2 (press release, not case number)",
+          "excerpt": {
+            "zh": "欧委会让举报及投诉机制承诺具有约束力，并称另作两项结案决定；其他议题调查继续。",
+            "en": "The Commission made notice/complaint commitments binding and reported two closing decisions; other investigative topics continue."
+          },
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "id": "dsa-meta-notice-complaints-commitments-2026-entity-evidence",
+          "title": {
+            "zh": "欧委会：指定大型平台的欧盟主要设立地",
+            "en": "Commission: designated platform EU main establishment"
+          },
+          "publisher": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses",
+          "pageOrParagraph": "Designated service entries, main establishment of provider",
+          "excerpt": {
+            "zh": "监管名单列出的主体：Meta Platforms Ireland Limited；此处仅用于实体身份核验。",
+            "en": "The supervisory list names Meta Platforms Ireland Limited; used only for entity identification."
+          },
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "officialReference": null,
+      "verifiedAt": "2026-12-26",
+      "decisionDate": "2026-11-30"
+    }
+  ],
+  "signals": {
+    "dsa-temu-art34-risk-assessment-2026": {
+      "registryEvents": [
+        [
+          "ec-temu-2024-2024-10-31-3",
+          "2024-10-31",
+          "proceeding"
+        ],
+        [
+          "ec-temu-2024-2026-05-28-2",
+          "2026-05-28",
+          "decision"
+        ],
+        [
+          "ec-temu-2024-2026-10-26-1",
+          "2026-10-26",
+          "remedy"
+        ]
+      ],
+      "updates": [
+        [
+          "url-6c9f38df35dd52f470e9",
+          "2026-10-26",
+          "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-temus-action-plan-remedy-breach-digital-services-act"
+        ]
+      ],
+      "registrySources": [
+        [
+          "ec-temu-2024-source-2",
+          "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1178/IP_26_1178_EN.pdf"
+        ],
+        [
+          "ec-temu-2024-source-3",
+          "https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-temu-under-digital-services-act"
+        ]
+      ],
+      "correction": {
+        "upstreamFineId": "ec-temu-2024-fine",
+        "observedWrongDate": "2026-10-26",
+        "officialDecisionDate": "2026-05-28"
+      }
+    },
+    "dsa-bookingcom-scam-advertising-2026": {
+      "registryEvents": [
+        [
+          "ec-bookingcom-2026-2026-10-21-1",
+          "2026-10-21",
+          "proceeding"
+        ]
+      ],
+      "updates": [
+        [
+          "url-8c21a02e1704d16b31e9",
+          "2026-10-21",
+          "https://digital-strategy.ec.europa.eu/en/news/commission-investigate-how-bookingcom-combats-scams-and-fraud-under-digital-services-act"
+        ]
+      ],
+      "registrySources": [
+        [
+          "ec-bookingcom-2026-source-1",
+          "https://digital-strategy.ec.europa.eu/en/news/commission-investigate-how-bookingcom-combats-scams-and-fraud-under-digital-services-act"
+        ]
+      ]
+    },
+    "dsa-meta-notice-complaints-commitments-2026": {
+      "registryEvents": [
+        [
+          "ec-meta-2024-2025-10-24-1",
+          "2025-10-24",
+          "finding"
+        ]
+      ],
+      "updates": [
+        [
+          "url-03ec65f17d6845726e02",
+          "2026-11-30",
+          "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2616"
+        ]
+      ],
+      "registrySources": [
+        [
+          "ec-meta-2024-source-1",
+          "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital"
+        ]
+      ]
+    }
+  }
+}
